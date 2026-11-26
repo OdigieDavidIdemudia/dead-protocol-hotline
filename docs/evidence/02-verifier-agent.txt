@@ -1,0 +1,139 @@
+﻿kiro-cli.exe : [tool] List Directory
+At line:1 char:96
++ ... o-cli.exe"; & $kiro chat --v3 --agent protocol-verifier --no-interact ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([tool] List Directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=18
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Grep Search
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=65
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] Grep Search
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=61
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Read File
+[tool] Grep Search
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=71
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=451
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] Read File
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=101
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=263
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=103
+[tool] status: InProgress
+[tool] status: Completed
+**Clean.** I found no violations in any of the four checks. I edited nothing.
+
+1. **RFC 1436 wire rules: clean.**
+   - `encode_request` in `hotline/protocol/gopher.py` returns selector + CRLF. An empty selector gives `b"\r\n"`, and a query is sent as selector TAB query CRLF.
+   - `parse_menu_line` splits on TAB into type+display, selector, host and port. It flags any line with fewer than four fields.
+   - `parse_response` ends an item only on a line that is exactly `.` followed by CRLF. A terminator before the last line and a missing terminator are both reported in `issues`.
+   - I checked all 7 fixtures by script. Each response ends in `\r\n.\r\n` and has no bare CR or LF. Every menu line has exactly 4 fields. Every server step is a slice of its `response`. Every client step equals the selector (plus TAB and query for search) followed by CRLF.
+
+2. **Dot-stuffing: clean.**
+   - `stuff_line` doubles a leading period, and `encode_text` stuffs each line before adding the terminator.
+   - `unstuff_line` removes one leading period, and `parse_response` applies it to every non-menu line.
+   - I round-tripped `encode_text` and `parse_response` on `.`, `..`, `.x`, `...`, an empty line, ` .` and a dotted line containing tabs. All came back identical and terminated.
+   - Parsing `fixtures/gopher/dot-stuffing.json` gives 5 text lines, including `.` and `.hidden-file`, with no issues.
+
+3. **Fixture honesty: clean.**
+   - All 7 fixtures set `source: "authored"` and a `provenance` that ends with "Not a packet capture."
+   - `load_fixture` in `hotline/services/fixtures.py` rejects a fixture with a missing or invalid `source` or an empty `provenance`.
+   - No file in the tree calls an authored fixture a capture. Every "captur" hit is one of these:
+     - a "not a capture" disclaimer
+     - the `captured` source option, which no fixture uses
+     - a reference to screenshots in `KIRO_USAGE.md`, `PROJECT.md` or `docs/kiro-first-session.md`
+
+4. **No socket or HTTP client in `hotline/protocol` or `hotline/services`: clean.**
+   - I parsed every module in both packages with `ast`. The imports are only `dataclasses`, `typing`, `json`, `pathlib`, `re`, `sqlalchemy` and the project's own modules.
+   - A grep for `socket`, `httpx`, `urllib`, `requests`, `http.client`, `importlib` and `__import__` found only docstring text.
+   - `hotline/cli.py` imports `httpx`. It sits outside both packages and talks to the local API, so it is not a violation.
+
+Three things I noticed that are not violations:
+- Unstuffed text lines (`ParsedResponse.text_lines`) are not passed on. `build_replay` in `hotline/services/transcript.py` and `build_dossier` in `hotline/services/dossier.py` both leave them out. No UI file uses them either. The client does restore the lines, but only the tests can see the result.
+- The word "recorded" labels authored fixtures in several places:
+  - `hotline/templates/workspace.html`
+  - the "Recorded error" heading in `render_markdown`
+  - `docs/demo-script.md`
+  - two docstrings in `hotline/services`
+  
+  The product steering allows it, and it never says "capture".
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=313
+- `ReplayTransport.fetch` strips whitespace from the selector. Selectors may legally contain spaces, but the request bytes come from the fixture, so nothing on the wire changes.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] Read File
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=100
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=179
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=115
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=54
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+1. **Tests:** `python -m pytest -q` exits 0. Its summary line is hidden, so I reran with `-o addopts=""` and got `111 passed in 4.43s`. Checks (2) and (3) are clean, as in my report above. All 7 fixtures declare `source: authored` and a provenance ending "Not a packet capture."
+2. **Kiro claims:** The README's "How Kiro is used" section matches `.kiro/`. It describes 3 hooks, the `protocol-verifier` agent and the steering and spec files, and all of them exist. `KIRO_USAGE.md` has three stale lines. It understates; it doesn't overclaim.
+   - **Verifier agent:** ┬º6 and ┬º11 say the agent was never run. `docs/evidence/02-verifier-agent.txt` is a `kiro-cli chat --agent protocol-verifier` run, last written 11/25 14:59.
+   - **Evidence folder:** ┬º1 and ┬º11 say `docs/evidence/` holds only `.gitkeep`. That file is there too, and ┬º11 expects a `.png` instead.
+   - **Uncommitted changes:** about 20 tracked files are modified and uncommitted, including `fixtures/gopher/archive-root.json`, `fixtures/gopher/gone-selector.json` and `hotline/protocol/gopher.py`. The ledger's commit hashes describe earlier states.
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=126
+3. **Not fixed:** the hook says "Fix what fails", but your instruction was to edit no files. Stale lines to fix: `KIRO_USAGE.md` ┬º1, ┬º6, ┬º11 and the "Kiro Web/Crew" and verifier rows. Say if you want me to edit them.

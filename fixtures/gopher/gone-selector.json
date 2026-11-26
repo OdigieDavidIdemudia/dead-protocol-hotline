@@ -1,0 +1,28 @@
+{
+  "id": "gone-selector",
+  "label": "A selector the server refuses",
+  "source": "authored",
+  "provenance": "Authored to demonstrate a protocol-level error response. Not a packet capture.",
+  "host": "gopher",
+  "port": 70,
+  "selector": "/old/catalogue.txt",
+  "outcome": "error",
+  "response": "3Sorry, the catalogue was retired in 1998. Try /about instead.\t\terror.host\t1\r\n.\r\n",
+  "steps": [
+    {
+      "direction": "client",
+      "raw": "/old/catalogue.txt\r\n",
+      "note": "A selector that used to exist. The client has no way to know that in advance."
+    },
+    {
+      "direction": "server",
+      "raw": "3Sorry, the catalogue was retired in 1998. Try /about instead.\t\terror.host\t1\r\n",
+      "note": "Type 3 is the error type. The display field is text meant for a human, and the client should surface it rather than guess at recovery. The empty selector and placeholder host are the same shape the info lines use."
+    },
+    {
+      "direction": "server",
+      "raw": ".\r\n",
+      "note": "Even an error ends with the period line."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23170d21'/%3E%3Crect x='3' y='3' width='10' height='9' fill='%23ff7a1a'/%3E%3Crect x='5' y='6' width='2' height='2' fill='%230d0714'/%3E%3Crect x='9' y='6' width='2' height='2' fill='%230d0714'/%3E%3Crect x='2' y='12' width='12' height='3' fill='%230d0714'/%3E%3C/svg%3E">
+  <title>Dead Protocol Hotline — cold open</title>
+  <link rel="stylesheet" href="/static/tokens.css?v=3">
+  <link rel="stylesheet" href="/static/app.css?v=6">
+  <link rel="stylesheet" href="/static/intro.css?v=4">
+  <script src="/static/sound.js?v=3" defer></script>
+  <script src="/static/voice.js?v=4" defer></script>
+  <script src="/static/music.js?v=5" defer></script>
+  <script src="/static/persona.js?v=2" defer></script>
+  <script src="/static/intro.js?v=5" defer></script>
+</head>
+<body class="scene">
+  <section class="pick" id="pick" aria-labelledby="pick-title">
+    <div class="welcome" id="welcome" hidden>
+      <p class="welcome__text" id="welcome-text"></p>
+      <div class="welcome__actions">
+        <a class="scene__enter" id="welcome-continue" href="/workspace">Continue to the workspace</a>
+        <button class="scene__btn" id="welcome-replay" type="button">Replay the intro</button>
+        <button class="scene__btn" id="welcome-reset" type="button">Start over</button>
+      </div>
+    </div>
+    <p class="kick">Kiroween 2026 · Resurrection · cold open</p>
+    <h1 id="pick-title">Who's on the line tonight?</h1>
+    <p class="pick__sub">
+      Four operators. One dead protocol. Your pick sets the voice, the colour, and one rule for the
+      night. You can change it later.
+    </p>
+
+    <div class="pick__grid">
+      {% for persona in personas %}
+      <article class="persona-module" style="--persona: {{ persona.accent }}">
+        <button
+          class="persona"
+          type="button"
+          data-persona="{{ persona.id }}"
+          aria-describedby="tag-{{ persona.id }}"
+        >
+          <span class="persona__top">
+            <span class="persona__name">{{ persona.name }}</span>
+            <span class="persona__stat">{{ persona.stat }} · {{ persona.stat_value }}</span>
+          </span>
+          <span class="persona__tag" id="tag-{{ persona.id }}">{{ persona.tagline }}</span>
+          <span class="persona__line">“{{ persona.lines[0] }}”</span>
+        </button>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="pick__foot">
+      <span>Pick a voice to hear its synthesized score. The line stays open.</span>
+      <a class="scene__btn" href="/">← Back to the site</a>
+      <span>Esc skips the scene.</span>
+    </p>
+  </section>
+
+  <main class="stage-scene" id="scene" hidden aria-labelledby="scene-title">
+    <h1 class="sr-only" id="scene-title">Cold open</h1>
+    <div class="scene__bar">
+      <span class="scene__who" id="scene-who">—</span>
+      <span class="scene__stat" id="scene-stat">—</span>
+      <span class="spacer"></span>
+      <button class="scene__btn" id="narrator-toggle" type="button" aria-pressed="true">Narrator on</button>
+      <button class="scene__btn" id="music-toggle" type="button" aria-pressed="true">Music on</button>
+      <button class="scene__btn" id="skip" type="button">Skip intro</button>
+    </div>
+
+    <div class="crt" id="crt">
+      <div class="crt__meta">
+        <span>31 OCT 1998 · 03:12</span>
+        <span id="scene-host">gopher:70</span>
+      </div>
+      <div class="crt__lines" id="lines" aria-live="polite" aria-label="Cold open"></div>
+
+      <svg class="crt__bat" id="bat" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="6" y="5" width="4" height="7" fill="var(--ink)"/>
+        <rect x="7" y="6" width="2" height="1" fill="var(--amber)"/>
+        <rect x="1" y="6" width="4" height="4" fill="var(--ink)"/>
+        <rect x="11" y="6" width="4" height="4" fill="var(--ink)"/>
+        <rect x="0" y="10" width="2" height="2" fill="var(--ink)"/>
+        <rect x="14" y="10" width="2" height="2" fill="var(--ink)"/>
+      </svg>
+
+      <div class="crt__meter" aria-hidden="true"><i id="meter"></i></div>
+    </div>
+
+    <div class="scene__foot">
+      <span class="scene__hint" id="hint">Selecting a voice…</span>
+      <span class="spacer"></span>
+      <button class="scene__btn" id="replay" type="button">Replay</button>
+      <button class="scene__btn" id="repick" type="button">Change voice</button>
+      <a class="scene__btn" href="/">← Back</a>
+      <a class="scene__enter" id="enter" href="/workspace" aria-disabled="true">Enter the hotline</a>
+    </div>
+  </main>
+
+  <script id="persona-data" type="application/json">{{ personas|tojson }}</script>
+</body>
+</html>

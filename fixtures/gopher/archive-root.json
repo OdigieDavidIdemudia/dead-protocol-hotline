@@ -1,0 +1,43 @@
+{
+  "id": "archive-root",
+  "label": "Root menu of the archive",
+  "source": "authored",
+  "provenance": "Written from RFC 1436 section 3 and the conventional shape of Gopher root menus. Not a packet capture.",
+  "host": "gopher",
+  "port": 70,
+  "selector": "",
+  "outcome": "ok",
+  "response": "iWelcome to the Dead Protocol Hotline archive.\t\terror.host\t1\r\niThis server is an authored fixture. No live host is contacted.\t\terror.host\t1\r\ni\t\terror.host\t1\r\n1About this archive\t/about\tgopher\t70\r\n0How Gopher works\t/how-gopher-works.txt\tgopher\t70\r\n7Search the archive\t/search\tgopher\t70\r\nhThe web bridge\t/web.html\tgopher\t70\r\nIArchive photograph\t/archive.gif\tgopher\t70\r\n5Toolkit (DOS archive)\t/toolkit.zip\tgopher\t70\r\n.\r\n",
+  "steps": [
+    {
+      "direction": "client",
+      "raw": "\r\n",
+      "note": "An empty selector. Two bytes of CRLF are the entire request for a root menu."
+    },
+    {
+      "direction": "server",
+      "raw": "iWelcome to the Dead Protocol Hotline archive.\t\terror.host\t1\r\n",
+      "note": "Type i is an info line: text drawn inside the menu itself. The empty selector and the placeholder host are normal here; there is nothing to follow."
+    },
+    {
+      "direction": "server",
+      "raw": "1About this archive\t/about\tgopher\t70\r\n",
+      "note": "Type 1 means the answer is itself a menu. The client keeps walking a tree of menus."
+    },
+    {
+      "direction": "server",
+      "raw": "0How Gopher works\t/how-gopher-works.txt\tgopher\t70\r\n",
+      "note": "Type 0 is a plain text file: the closest thing Gopher has to a page."
+    },
+    {
+      "direction": "server",
+      "raw": "7Search the archive\t/search\tgopher\t70\r\n",
+      "note": "Type 7 is an index. Following it means sending a TAB and the search terms on the same line."
+    },
+    {
+      "direction": "server",
+      "raw": ".\r\n",
+      "note": "A line containing only a period ends the item. It does not close the connection; the client simply knows the menu is complete."
+    }
+  ]
+}

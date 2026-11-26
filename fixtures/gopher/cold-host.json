@@ -1,0 +1,26 @@
+{
+  "id": "cold-host",
+  "label": "A server that never answers",
+  "source": "authored",
+  "provenance": "Authored to demonstrate a transport failure with no protocol response. Not a packet capture.",
+  "host": "cold.example",
+  "port": 70,
+  "selector": "",
+  "outcome": "timeout",
+  "error": {
+    "code": "fixture_timeout",
+    "message": "The connection to cold.example:70 received no bytes before the deadline. A dead protocol usually fails this way: nothing replies, and nothing tells you why."
+  },
+  "steps": [
+    {
+      "direction": "client",
+      "raw": "\r\n",
+      "note": "The request is identical to a successful one. The protocol has no handshake to fail at."
+    },
+    {
+      "direction": "transport",
+      "raw": "",
+      "note": "No response, no error packet, no reset. The only evidence is silence, which is why clients vanished before the servers did."
+    }
+  ]
+}

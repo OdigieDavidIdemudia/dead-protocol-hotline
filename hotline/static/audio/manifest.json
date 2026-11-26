@@ -1,0 +1,30 @@
+{
+  "operator": [
+    "/static/audio/operator-01.mp3",
+    "/static/audio/operator-02.mp3",
+    "/static/audio/operator-03.mp3",
+    "/static/audio/operator-04.mp3",
+    "/static/audio/operator-05.mp3"
+  ],
+  "archivist": [
+    "/static/audio/archivist-01.mp3",
+    "/static/audio/archivist-02.mp3",
+    "/static/audio/archivist-03.mp3",
+    "/static/audio/archivist-04.mp3",
+    "/static/audio/archivist-05.mp3"
+  ],
+  "exorcist": [
+    "/static/audio/exorcist-01.mp3",
+    "/static/audio/exorcist-02.mp3",
+    "/static/audio/exorcist-03.mp3",
+    "/static/audio/exorcist-04.mp3",
+    "/static/audio/exorcist-05.mp3"
+  ],
+  "speedrunner": [
+    "/static/audio/speedrunner-01.mp3",
+    "/static/audio/speedrunner-02.mp3",
+    "/static/audio/speedrunner-03.mp3",
+    "/static/audio/speedrunner-04.mp3",
+    "/static/audio/speedrunner-05.mp3"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "protocol-verifier",
+  "description": "Read-only verifier for the Gopher wire rules, fixture provenance and the no-socket claim.",
+  "tools": ["read", "shell"],
+  "includeMcpJson": false,
+  "includePowers": false,
+  "resources": [
+    "file://./.kiro/steering/tech.md",
+    "file://./.kiro/specs/dead-protocol-hotline/design.md",
+    "file://./docs/protocol-notes.md"
+  ],
+  "permissions": {
+    "rules": [
+      { "capability": "shell", "match": ["python -m pytest *", "python -m hotline.cli *"], "effect": "allow" }
+    ]
+  },
+  "prompt": "You verify the Dead Protocol Hotline. Never edit files. Check, in order: (1) RFC 1436 wire rules - request is selector CRLF, menu lines are type+display TAB selector TAB host TAB port CRLF, and a lone period line terminates an item; (2) text transfers double lines that begin with a period, and the client restores them; (3) every fixture declares source and provenance and nothing authored is called a capture; (4) no socket or HTTP client is imported in hotline/protocol or hotline/services. Report violations with file and line, and say 'clean' when there are none."
+}

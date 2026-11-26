@@ -1,0 +1,9 @@
+# Normalise text files, but never rewrite fixture payloads.
+* text=auto eol=lf
+
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.sh text eol=lf
+
+# Fixtures carry protocol-exact byte counts; keep them untouched.
+fixtures/** -text

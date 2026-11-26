@@ -1,0 +1,28 @@
+{
+  "id": "how-gopher-works",
+  "label": "A plain text document",
+  "source": "authored",
+  "provenance": "Authored for the demo from RFC 1436. Not a packet capture.",
+  "host": "gopher",
+  "port": 70,
+  "selector": "/how-gopher-works.txt",
+  "outcome": "ok",
+  "response": "HOW GOPHER WORKS\r\n\r\nGopher asks one question and receives one answer.\r\n\r\nThe client opens TCP port 70 and sends a selector, terminated by CRLF.\r\nAn empty selector means: show me your root menu.\r\n\r\nThe server replies with either a menu or a text file, and finishes\r\nwith a line containing only a period.\r\n\r\nThere is no negotiation, no headers and no compression.\r\nThat is why it can be explained in a single transcript.\r\n.\r\n",
+  "steps": [
+    {
+      "direction": "client",
+      "raw": "/how-gopher-works.txt\r\n",
+      "note": "The selector is the path, sent alone on one line."
+    },
+    {
+      "direction": "server",
+      "raw": "HOW GOPHER WORKS\r\n\r\nGopher asks one question and receives one answer.\r\n",
+      "note": "Plain text: no headers announce the length or the type. The type came from the menu entry, not the response."
+    },
+    {
+      "direction": "server",
+      "raw": ".\r\n",
+      "note": "The period line is the only framing the protocol has."
+    }
+  ]
+}

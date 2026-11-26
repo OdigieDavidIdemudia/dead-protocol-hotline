@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate fixtures on save",
+      "description": "Every fixture must parse, must declare its provenance, and must never be labelled a packet capture unless it is one.",
+      "trigger": "PostFileSave",
+      "matcher": "fixtures.*\\.json$",
+      "action": {
+        "type": "command",
+        "command": "python -m pytest -q tests/test_replay.py"
+      },
+      "timeout": 120
+    }
+  ]
+}

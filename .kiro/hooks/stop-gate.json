@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Stop gate - honesty and scope check",
+      "description": "Before a session ends, verify tests, network isolation, fixture provenance and README claims.",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "Before finishing: (1) run `python -m pytest -q` and report the exact result; (2) confirm no module in hotline/protocol or hotline/services opens an outbound socket or imports an HTTP client; (3) confirm every fixture declares provenance and none is described as a packet capture unless it truly is; (4) confirm README and submission notes only claim Kiro usage that the .kiro/ artifacts and session history support. Fix what fails, then summarise in three lines."
+      }
+    }
+  ]
+}

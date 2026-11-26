@@ -1,0 +1,29 @@
+{
+  "id": "archive-search",
+  "label": "Search results from a type 7 index",
+  "source": "authored",
+  "provenance": "Authored for the demo from RFC 1436 section 3.3. Not a packet capture.",
+  "host": "gopher",
+  "port": 70,
+  "selector_prefix": "/search",
+  "query": "protocol",
+  "outcome": "ok",
+  "response": "iResults for: protocol\t\terror.host\t1\r\ni\t\terror.host\t1\r\n0RFC 1436 - The Internet Gopher Protocol\t/rfc/rfc1436.txt\tgopher\t70\r\n0Why clients disappear\t/essays/clients.txt\tgopher\t70\r\n1Mirrors and the redundant server type\t/mirrors\tgopher\t70\r\n.\r\n",
+  "steps": [
+    {
+      "direction": "client",
+      "raw": "/search\tprotocol\r\n",
+      "note": "A type 7 query is the selector, a TAB, then the terms. The server decides what the terms mean."
+    },
+    {
+      "direction": "server",
+      "raw": "iResults for: protocol\t\terror.host\t1\r\n",
+      "note": "The server echoes the query as an info line. Note that every result is still a normal menu entry."
+    },
+    {
+      "direction": "server",
+      "raw": ".\r\n",
+      "note": "Search results are an item like any other: they end with the period line."
+    }
+  ]
+}

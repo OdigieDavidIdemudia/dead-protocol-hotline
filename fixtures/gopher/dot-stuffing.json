@@ -1,0 +1,33 @@
+{
+  "id": "dot-stuffing",
+  "label": "A text file that contains a period line",
+  "source": "authored",
+  "provenance": "Authored for the demo from RFC 1436 section 3 (text transfers and the terminating period). Not a packet capture.",
+  "host": "gopher",
+  "port": 70,
+  "selector": "/dot-stuffing.txt",
+  "outcome": "ok",
+  "response": "A line that is only a period is sent doubled:\r\n..\r\nA line that starts with a period gets one extra period:\r\n..hidden-file\r\nThe final line below is the real terminator.\r\n.\r\n",
+  "steps": [
+    {
+      "direction": "client",
+      "raw": "/dot-stuffing.txt\r\n",
+      "note": "An ordinary type 0 request: the selector alone, then CRLF."
+    },
+    {
+      "direction": "server",
+      "raw": "A line that is only a period is sent doubled:\r\n..\r\n",
+      "note": "The text contains a line that is just a period. The server sends two, so a client does not mistake it for the end of the item. The client removes one and shows a single period."
+    },
+    {
+      "direction": "server",
+      "raw": "A line that starts with a period gets one extra period:\r\n..hidden-file\r\n",
+      "note": "Any line beginning with a period is stuffed the same way. On the wire this line begins with two periods; the text is '.hidden-file'."
+    },
+    {
+      "direction": "server",
+      "raw": ".\r\n",
+      "note": "Exactly one period alone on a line, CRLF following, ends the item. A line with spaces around the period does not."
+    }
+  ]
+}

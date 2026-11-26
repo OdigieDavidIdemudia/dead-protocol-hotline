@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% from "partials/_sprites.html" import bat, ghost %}
+
+{% block title %}Dead Protocol Hotline — Gopher, explained byte by byte{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="shell hero__grid">
+    <div>
+      <p class="eyebrow">Kiroween 2026 · Resurrection</p>
+      <h1>The line is<br><span class="glow">still open.</span></h1>
+      <p class="hero__lede">
+        Gopher was the web before the web. Its servers are still out there; its clients are gone.
+        This is a client whose only job is to <strong>explain the wire</strong> — every byte, every
+        type character, every period that ends an item.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/intro">Begin the story</a>
+      <a class="btn btn--ghost" href="#sample">Run the sample</a>
+        <a class="btn btn--ghost" href="#how">How it works</a>
+      </div>
+      <p class="hero__facts">
+        <span>{{ fixture_count }} authored fixtures</span>
+        <span>No live servers</span>
+        <span>RFC 1436</span>
+      </p>
+    </div>
+
+    <figure class="stage" id="stage" aria-label="A bat carries the request to a ghost">
+      <div class="stage__label">
+        <span>Circuit</span>
+        <span>gopher:70</span>
+      </div>
+      <div class="stage__grid">
+        <div class="stage__cell">
+          {{ bat() }}
+          <figcaption>Client</figcaption>
+        </div>
+        <div class="wire" aria-hidden="true">
+          <div class="wire__line"></div>
+          <div class="packet"></div>
+          <div class="packet"></div>
+          <div class="packet"></div>
+        </div>
+        <div class="stage__cell">
+          {{ ghost() }}
+          <figcaption>Server</figcaption>
+        </div>
+      </div>
+      <p class="stage__note">
+        One request line in, one item out. No handshake, no headers, no negotiation.
+      </p>
+      <p class="stage__status" id="stage-status" aria-live="polite">
+        Idle. Press play to run the authored fixture.
+      </p>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="sample">
+  <div class="shell">
+    <div class="section__head">
+      <h2>An authored exchange, explained</h2>
+      <p>Authored fixture {{ sample.fixture_id }}. Selector is empty: that is the whole request for a root menu.</p>
+    </div>
+
+    <div class="target-bar">
+      <span class="tag">{{ sample.host }}:{{ sample.port }}</span>
+      <span>selector</span>
+      <span class="path">{{ sample.selector_label }}</span>
+      <span class="faint">{{ sample.summary.item_count }} entries · {{ sample.summary.byte_count }} bytes</span>
+    </div>
+
+    <div class="sample-grid">
+      <div class="panel">
+        <div class="panel__head">
+          <span>Raw transcript</span>
+          <button class="btn btn--primary btn--sm" id="play-sample" type="button"
+              data-count="{{ sample.summary.item_count }}" data-bytes="{{ sample.summary.byte_count }}">
+            Play exchange
+          </button>
+        </div>
+        <div class="panel__body">
+          <div class="transcript" role="table" aria-label="Raw protocol transcript">
+            {% for step in sample.steps %}
+            <div class="tline tline--{{ step.direction }}{% if step.is_terminator %} tline--term{% endif %}"
+                 role="row"
+                 data-dir="{{ step.direction }}"
+                 data-bytes="{{ step.bytes }}"
+                 data-term="{{ 'true' if step.is_terminator else 'false' }}">
+              <span class="tline__no" role="cell">{{ "%02d"|format(loop.index) }}</span>
+              <span class="tline__dir" role="cell" aria-hidden="true">{{ step.glyph }}</span>
+              <span class="tline__raw" role="cell">{{ step.raw|wire }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <span>Decoded menu</span>
+          <span>{{ sample.summary.item_count }} items</span>
+        </div>
+        <div class="panel__body">
+          <table class="menu-table">
+            <thead>
+              <tr>
+                <th scope="col">Type</th>
+                <th scope="col">Entry</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in sample.entries %}
+              <tr>
+                <td><span class="badge badge--{{ item.category }}">{{ item.type_char }} · {{ item.type_name }}<span class="badge__scope">{{ "RFC" if item.standard == "RFC 1436" else "conv" }}</span></span></td>
+                <td>
+                  <span class="item-display">{{ item.display }}</span>
+                  {% if item.selector %}
+                  <span class="item-selector">{{ item.selector }}</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <div class="legend" aria-label="Legend">
+            <span class="badge badge--menu">menu</span>
+            <span class="badge badge--text">text</span>
+            <span class="badge badge--search">search</span>
+            <span class="badge badge--info">info</span>
+            <span class="badge badge--binary">binary</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-list">
+      {% for step in sample.notes %}
+      <div class="note">
+        <span class="note__key">{{ step.key }}</span>
+        <span class="note__text">{{ step.note }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="how">
+  <div class="shell">
+    <div class="section__head">
+      <h2>How the bridge works</h2>
+      <p>Three steps, no magic. The protocol is small enough to explain completely.</p>
+    </div>
+
+    <div class="steps">
+      <article class="card">
+        <span class="card__no">01</span>
+        <h3>Dial</h3>
+        <p>Open the socket and send a selector. An empty selector asks for the root menu.</p>
+        <code class="card__code">→ CRLF</code>
+      </article>
+      <article class="card">
+        <span class="card__no">02</span>
+        <h3>Receive</h3>
+        <p>Lines of typed entries, or plain text. A line with only a period ends the item.</p>
+        <code class="card__code">1About␉/about␉host␉70</code>
+      </article>
+      <article class="card">
+        <span class="card__no">03</span>
+        <h3>Decode</h3>
+        <p>The type character decides what the client gets next. That table is the protocol.</p>
+        <code class="card__code">0 = text · 1 = menu · 7 = search</code>
+      </article>
+    </div>
+
+    <div class="notice" style="margin-top: var(--space-32)">
+      <span class="notice__icon" aria-hidden="true">!</span>
+      <div>
+        <h3>Fixtures only, by design</h3>
+        <p>
+          Every exchange here is replayed from a file in <code>fixtures/gopher/</code>. There is no
+          socket code in the protocol or service layers, and a test fails the build if one appears
+          there. What you see is deterministic, and it is labelled honestly: authored, not captured.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

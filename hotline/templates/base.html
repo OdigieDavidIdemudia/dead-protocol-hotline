@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23170d21'/%3E%3Crect x='3' y='3' width='10' height='9' fill='%23ff7a1a'/%3E%3Crect x='5' y='6' width='2' height='2' fill='%230d0714'/%3E%3Crect x='9' y='6' width='2' height='2' fill='%230d0714'/%3E%3Crect x='2' y='12' width='12' height='3' fill='%230d0714'/%3E%3C/svg%3E">
+  <title>{% block title %}Dead Protocol Hotline{% endblock %}</title>
+  <meta name="description" content="A bridge that lets a modern interface talk to Gopher, and explains every byte before the clients disappear.">
+  <link rel="stylesheet" href="/static/tokens.css?v=2">
+  <link rel="stylesheet" href="/static/app.css?v=6">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/sound.js?v=4" defer></script>
+  <script src="/static/stage.js" defer></script>
+  <script src="/static/music.js?v=5" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="/">
+        <svg class="brand__mark" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="7" y="0" width="2" height="3" fill="var(--amber)"/>
+          <rect x="3" y="3" width="10" height="9" fill="var(--accent)"/>
+          <rect x="5" y="6" width="2" height="2" fill="var(--ink)"/>
+          <rect x="9" y="6" width="2" height="2" fill="var(--ink)"/>
+          <rect x="6" y="10" width="4" height="1" fill="var(--ink)"/>
+          <rect x="2" y="12" width="12" height="4" fill="var(--ink)"/>
+        </svg>
+        <span>Dead Protocol<span class="brand__dot">.</span>Hotline</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="/#sample">Sample</a>
+        <a href="/#how">How</a>
+        <a href="/intro">Story</a>
+        <a href="/workspace">Workspace</a>
+        <a href="/health">Health</a>
+        <button class="btn btn--ghost btn--sm" id="sound-toggle" type="button" aria-pressed="true">
+          <span id="sound-label">Sound on</span>
+        </button>
+        <button class="btn btn--ghost btn--sm" id="music-toggle" type="button" aria-pressed="true">
+          Music on
+        </button>
+        <button class="btn btn--ghost btn--sm" id="theme-toggle" type="button" aria-pressed="false">
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <p>Replayed from fixtures. No live third-party data. No sockets in the protocol or service layers.</p>
+      <nav aria-label="Footer">
+        <a href="/health">/health</a>
+        <a href="/docs">API</a>
+        <a href="/intro?reset=1">Start over</a>
+        <a href="#">MIT license</a>
+      </nav>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

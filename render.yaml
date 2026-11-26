@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: dead-protocol-hotline
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: HOTLINE_DB_PATH
+        value: /tmp/hotline.db
+      - key: HOTLINE_TOKEN_SECRET
+        generateValue: true

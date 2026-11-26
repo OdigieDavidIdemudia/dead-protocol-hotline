@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Workspace — Dead Protocol Hotline{% endblock %}
+
+{% block content %}
+<section class="section ws">
+  <div class="shell">
+    <div class="section__head">
+      <h2>The workspace</h2>
+      <p>
+        Dial a dead target and read the wire. Every exchange is replayed from an authored fixture;
+        nothing leaves this page.
+      </p>
+    </div>
+
+    <div class="ws-persona" id="ws-persona" hidden>
+      <span id="ws-persona-name"></span>
+      <a href="/intro">Change voice</a>
+    </div>
+
+    <section class="mission" id="mission" aria-labelledby="mission-title" hidden>
+      <h3 id="mission-title">Mission: recover the old catalogue</h3>
+      <p class="faint mission__note">
+        A step is one dial the server answers. The only clue you get is whatever the server says.
+      </p>
+      <ol class="mission__steps">
+        <li id="m-1">
+          <span id="m-target-step">Dial</span> <code id="m-target-selector">/old/catalogue.txt</code>
+          <button class="btn btn--primary btn--sm mission__cta" id="m-dial-catalogue" type="button">
+            Dial the catalogue
+          </button>
+        </li>
+        <li id="m-2">
+          <span id="m-follow-step">Follow what the server tells you</span>
+          <button class="btn btn--primary btn--sm mission__cta" id="m-dial-hint" type="button" hidden></button>
+        </li>
+        <li id="m-3" hidden>Download the dossier for that exchange</li>
+      </ol>
+      <p class="mission__quote" id="m-quote" hidden></p>
+      <p class="mission__count" id="m-count" aria-live="polite"></p>
+      <p class="mission__result" id="m-result" aria-live="polite"></p>
+      <div class="ws-export" id="ws-export" hidden>
+        <span>Dossier for this exchange:</span>
+        <a class="btn btn--primary btn--sm" id="ws-export-md" href="#" download>Markdown</a>
+        <a class="btn btn--ghost btn--sm" id="ws-export-json" href="#" download>JSON</a>
+      </div>
+      <button class="btn btn--ghost btn--sm" id="m-restart" type="button">Restart mission</button>
+    </section>
+
+    <p class="ws-status" id="ws-status" aria-live="polite">
+      Idle. {{ fixture_count }} authored fixtures are loaded.
+    </p>
+
+    <div class="notice" id="ws-error" hidden>
+      <span class="notice__icon" aria-hidden="true">!</span>
+      <div>
+        <h3 id="ws-error-title">The line dropped</h3>
+        <p id="ws-error-text"></p>
+        <div class="ws-suggest" id="ws-suggest"></div>
+      </div>
+    </div>
+
+    <div class="sample-grid ws-grid">
+      <div class="panel">
+        <div class="panel__head">
+          <span>Raw transcript</span>
+          <span id="ws-bytes">—</span>
+        </div>
+        <div class="panel__body">
+          <div class="transcript" id="ws-transcript" role="table" aria-label="Raw protocol transcript">
+            <p class="faint">Run a target to see the exchange.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <span>Decoded menu</span>
+          <span id="ws-count">—</span>
+        </div>
+        <div class="panel__body" id="ws-decoded">
+          <p class="faint">Nothing decoded yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-list" id="ws-notes"></div>
+
+    <div class="decode-bar" id="ws-decode" aria-live="polite" hidden>
+      <span class="decode-bar__label" id="ws-decode-label"></span>
+      <span class="decode-bar__bytes" id="ws-decode-bytes"></span>
+      <span class="decode-bar__text" id="ws-decode-text"></span>
+    </div>
+    <p class="faint ws-hint" id="ws-hint" hidden>
+      Hover or focus any piece of a server line to see what those bytes are.
+    </p>
+
+    <section class="board" id="board" aria-labelledby="board-title">
+      <div class="board__head">
+        <h3 id="board-title">The switchboard</h3>
+        <span class="board__status" id="board-status" aria-live="polite">Every lamp is dark.</span>
+      </div>
+      <ol class="board__lamps" id="board-lamps"></ol>
+      <p class="board__note">
+        One lamp per recorded fixture. A packet is one step of the transcript: amber goes out, purple
+        comes back. A lamp keeps the colour of its fixture's recorded outcome. Nothing here is a live server.
+      </p>
+    </section>
+    <script id="board-data" type="application/json">{{ targets|tojson }}</script>
+
+    <details class="ws-advanced">
+      <summary>Dial another target</summary>
+      <form class="target-bar ws-form" id="run-form">
+        <label class="ws-field">
+          <span>Host</span>
+          <input id="host" name="host" value="gopher" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="ws-field ws-field--sm">
+          <span>Port</span>
+          <input id="port" name="port" type="number" min="1" max="65535" value="70">
+        </label>
+        <label class="ws-field">
+          <span>Selector</span>
+          <input id="selector" name="selector" value="" placeholder="(root)" autocomplete="off" spellcheck="false">
+        </label>
+        <button class="btn btn--ghost" id="run" type="submit">Run</button>
+      </form>
+      <p class="faint ws-advanced__note">
+        Free exploration. The guided mission above is the intended first run.
+      </p>
+    </details>
+
+    <div class="panel ws-break" id="ws-break" hidden>
+      <div class="panel__head">
+        <span>Break it</span>
+        <span id="ws-break-state">unedited</span>
+      </div>
+      <div class="panel__body">
+        <p class="faint">
+          This is the full recorded response. <code>\r\n</code> is CR LF and <code>\t</code> is TAB.
+          Delete a tab, drop the final <code>.</code> line, or turn a <code>\r\n</code> into
+          <code>\n</code>. The parser reports what the edit broke. Nothing is sent anywhere.
+        </p>
+        <label class="ws-field">
+          <span>Response bytes (escaped)</span>
+          <textarea id="ws-break-text" rows="10" spellcheck="false" autocomplete="off"></textarea>
+        </label>
+        <div class="ws-actions">
+          <button class="btn btn--ghost btn--sm" type="button" id="ws-break-reset">Restore original</button>
+        </div>
+        <div id="ws-break-result" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="caption" id="caption" role="status" aria-live="polite" hidden></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script id="persona-data" type="application/json">{{ personas|tojson }}</script>
+<script src="/static/persona.js?v=3" defer></script>
+<script src="/static/voice.js?v=4" defer></script>
+<script src="/static/workspace.js?v=7" defer></script>
+<script src="/static/captions.js?v=1" defer></script>
+<script src="/static/board.js?v=3" defer></script>
+<script src="/static/mission.js?v=8" defer></script>
+<script src="/static/decode.js?v=1" defer></script>
+{% endblock %}

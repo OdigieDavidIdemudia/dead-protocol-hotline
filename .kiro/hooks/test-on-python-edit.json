@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test on Python edit",
+      "description": "Keep the protocol layer honest: run the fast test suite whenever a Python file is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.py$",
+      "action": {
+        "type": "command",
+        "command": "python -m pytest -q -x"
+      },
+      "timeout": 180
+    }
+  ]
+}

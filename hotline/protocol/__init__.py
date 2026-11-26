@@ -1,0 +1,55 @@
+"""Pure protocol layer for the revival: no FastAPI, no database, no I/O."""
+
+from .gopher import (
+    BadSelector,
+    MalformedResponse,
+    MenuItem,
+    ParsedResponse,
+    ProtocolError,
+    describe_bytes,
+    encode_request,
+    encode_text,
+    explain_request,
+    parse_menu_line,
+    parse_response,
+    stuff_line,
+    unstuff_line,
+    validate_selector,
+)
+from .annotate import (
+    Segment,
+    escape_wire,
+    segment_line,
+    segment_request,
+    segment_response,
+    split_lines,
+)
+from .item_types import ITEM_TYPES, ItemType, is_known, lookup, table
+
+__all__ = [
+    "ITEM_TYPES",
+    "BadSelector",
+    "ItemType",
+    "MalformedResponse",
+    "MenuItem",
+    "ParsedResponse",
+    "Segment",
+    "ProtocolError",
+    "describe_bytes",
+    "encode_request",
+    "encode_text",
+    "escape_wire",
+    "explain_request",
+    "is_known",
+    "lookup",
+    "parse_menu_line",
+    "parse_response",
+    "segment_line",
+    "segment_request",
+    "segment_response",
+    "split_lines",
+    "stuff_line",
+    "table",
+    "unstuff_line",
+    "validate_selector",
+]

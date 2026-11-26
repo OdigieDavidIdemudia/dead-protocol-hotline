@@ -1,0 +1,38 @@
+{
+  "id": "about",
+  "label": "About this archive (a menu that answers the server's hint)",
+  "source": "authored",
+  "provenance": "Authored for the demo from RFC 1436 section 3. It exists so the type 3 error in gone-selector has somewhere to point. Not a packet capture.",
+  "host": "gopher",
+  "port": 70,
+  "selector": "/about",
+  "outcome": "ok",
+  "response": "iAbout this archive.\t\terror.host\t1\r\niAn authored fixture. No live host is contacted.\t\terror.host\t1\r\n0How Gopher works\t/how-gopher-works.txt\tgopher\t70\r\n0The retired catalogue\t/old/catalogue.txt\tgopher\t70\r\n.\r\n",
+  "steps": [
+    {
+      "direction": "client",
+      "raw": "/about\r\n",
+      "note": "The selector the error message suggested. The client sends it exactly as the server wrote it."
+    },
+    {
+      "direction": "server",
+      "raw": "iAbout this archive.\t\terror.host\t1\r\n",
+      "note": "Type i is an info line. Its selector is empty and its host is a placeholder because there is nothing to follow."
+    },
+    {
+      "direction": "server",
+      "raw": "0How Gopher works\t/how-gopher-works.txt\tgopher\t70\r\n",
+      "note": "Type 0 is a plain text file. Selecting it sends /how-gopher-works.txt to this same host."
+    },
+    {
+      "direction": "server",
+      "raw": "0The retired catalogue\t/old/catalogue.txt\tgopher\t70\r\n",
+      "note": "The menu still lists the retired catalogue. Menus and the files behind them drift apart, which is how the type 3 error happened."
+    },
+    {
+      "direction": "server",
+      "raw": ".\r\n",
+      "note": "The period line ends the menu."
+    }
+  ]
+}
