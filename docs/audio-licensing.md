@@ -87,6 +87,10 @@ The **GitHub repository was deleted and recreated with a clean history** on 2026
 commit is the submission snapshot, so no old commits or MP3 objects are retained. The current tree,
 the production alias and the rebuilt video contain no Suno MP3s.
 
+On 2026-11-27, the **eight old Vercel deployments that still served the removed MP3s were deleted**.
+Every checked deployment URL now returns 404 for `/static/audio/music/operator.mp3`; the production
+alias is unchanged and still returns 404.
+
 Do not claim the project never contained the tracks. Say “the tracks were removed from the
 submission on free-tier licensing grounds, and the repository history was reset.”
 

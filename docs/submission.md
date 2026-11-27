@@ -211,8 +211,8 @@ HTML, CSS, JavaScript, **Kiro** (spec, steering, hooks, custom agent, Kiro CLI),
       update `KIRO_USAGE.md` §10 and §11 with what was actually captured.
 - [ ] Revoke the Vercel token used during setup, then create a new one only if another deploy is
       needed. It was pasted into a chat and must be treated as exposed.
-- [ ] Delete any old Vercel deployments that predate the audio removal, or confirm they are not
-      publicly reachable. The production alias is clean.
+- [x] **Done 2026-11-27:** deleted the eight old Vercel deployments that still served the removed
+      Suno MP3s. Every checked deployment URL now returns 404; the production alias is clean.
 - [ ] Re-check the live app: `/health` is `ok`, the Night Operator mission recovers in two steps, and
       `/static/audio/music/operator.mp3` returns 404.
 - [ ] Submit before **December 4, 2026, 2:00 PM PT**.
