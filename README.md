@@ -13,6 +13,26 @@ annotated transcript that explains what each byte was doing.
 >
 > Live at <https://dead-protocol-hotline.vercel.app>; `/health` reports `database: ok` and seven
 > authored fixtures. Source: <https://github.com/OdigieDavidIdemudia/dead-protocol-hotline>.
+## In 30 seconds
+
+**What.** A Gopher client that replays a dead server and explains every byte of the exchange: the
+request line, the type character, the TAB fields, the period terminator, and the fixture's
+provenance.
+
+**Who.** People learning protocols, maintainers of legacy systems, and anyone who wants to see how
+the early web actually worked.
+
+**Why.** The clients are disappearing, but the wire format and the explanations should not. Every
+run ends with a portable Markdown/JSON dossier, the fixture format is documented, and the codec is
+reusable after the hackathon.
+
+**Try it.** Open the live app, pick the Night Operator, and dial twice. The first reply is an error
+that names the next target.
+
+**Built with.** Python, FastAPI, Jinja2, SQLite/SQLAlchemy, Pydantic, Typer, Rich, httpx, pytest,
+Hypothesis, HTML/CSS/JavaScript, **Kiro** (spec, steering, hooks, a read-only custom verifier agent,
+and the Kiro CLI), and Vercel.
+
 ## The problem
 
 Protocols do not die when their servers stop. They die when their last client stops rendering the
@@ -43,7 +63,7 @@ The transcript is the product. A page of Gopher is the side effect.
 | `static/captions.js` | Workspace captions: every narrated mission line, plus a plain description of each sound cue (for example "[low thud]"). Captions show even when the narrator is off, and describe the sound, not its meaning |
 | `static/board.js` | The workspace switchboard: one lamp per fixture the server lists. A packet is one transcript step (amber out, purple back) and a lamp keeps the colour of its fixture's recorded outcome. It animates only from real steps and honours reduced motion |
 | `GET /intro` | Cold open with four authored personas, each with a synthesized score, recorded narration and optional browser speech |
-| Score | Synthesized per operator at runtime; no audio files or third-party music ship. The removed Suno tracks and their ids are archived in [`docs/audio-licensing.md`](docs/audio-licensing.md) |
+| Score | Synthesized per operator at runtime; no music files or third-party music ship. The short `hotline/static/audio/` MP3s are the project's own TTS narration clips. The removed Suno tracks and their ids are archived in [`docs/audio-licensing.md`](docs/audio-licensing.md) |
 | `POST /api/replay` | Takes `host`, `port`, `selector`; returns the fixture, a summary, annotated steps and parsed items. 422 for a bad selector, 404 with the target list when no fixture matches |
 | `POST /api/analyze` | Takes a target plus an edited `response` (max 16,000 characters) and returns the parser's summary, issues, the issues the edit introduced compared with the recording, and per-line segments. The workspace "Break it" panel uses it. Nothing is fetched |
 | `GET /api/dossier` | `host`, `port`, `selector`, `format=markdown\|json`. Downloads the annotated exchange with provenance. No timestamps, so the same fixture gives the same file |
@@ -87,6 +107,9 @@ shipped today are **authored from RFC 1436 and the conventional shape of Gopher 
 packet captures**, and they say so. If we later record real traffic, it gets `"source": "captured"`
 and a provenance that names the host and the date.
 
+To add a target, follow [`docs/adding-a-fixture.md`](docs/adding-a-fixture.md): the file shape, the
+wire rules, the provenance rule, and the three ways to test it.
+
 ## Layout
 
 ```
@@ -107,18 +130,17 @@ default, light mode fully implemented. Tokens live in `hotline/static/tokens.css
 
 ## How Kiro is used
 
-- `.kiro/steering/` — product, tech and structure steering that constrain every change.
-- `.kiro/specs/dead-protocol-hotline/` — requirements in EARS form, a design document that fixes the
-  wire model and the payload shape, and a phased task list.
-- `.kiro/hooks/` — three hooks in Kiro's v1 schema: `PostFileSave` runs the suite on Python edits,
-  `PostFileSave` validates fixtures when they change, and `Stop` injects an honesty/scope check.
-- `.kiro/agents/protocol-verifier.json` — a read-only custom agent with pre-approved test commands
-  that checks the wire rules, fixture provenance and the no-socket claim.
+| Kiro feature | Where | What it did |
+| --- | --- | --- |
+| **Spec** | [`.kiro/specs/dead-protocol-hotline/`](.kiro/specs/dead-protocol-hotline/) | EARS requirements, the wire/design document and the phased task list. The API, persistence layer and mission model came from here |
+| **Steering** | [`.kiro/steering/`](.kiro/steering/) | Product, technical and structure rules that constrain every change |
+| **Hooks** | [`.kiro/hooks/`](.kiro/hooks/) | `PostFileSave` runs the suite on Python edits, `PostFileSave` validates fixtures when they change, and `Stop` injects an honesty/scope check |
+| **Custom agent** | [`.kiro/agents/protocol-verifier.json`](.kiro/agents/protocol-verifier.json) | A read-only verifier with pre-approved test commands: wire rules, dot-stuffing, fixture provenance and the no-socket claim |
+| **Kiro CLI** | [`KIRO_USAGE.md`](KIRO_USAGE.md) §10 | Three recorded sessions: a repository audit that added `hotline run`, the persistence/API slice from the design document, and the verifier loop |
+| **Evidence** | [`docs/evidence/02-verifier-agent.txt`](docs/evidence/02-verifier-agent.txt) | The exact verifier transcript. It found real wire defects; the fixes are in the current tree and the final report is clean |
 
-The verifier was run through the Kiro CLI. Its transcript is
-[`docs/evidence/02-verifier-agent.txt`](docs/evidence/02-verifier-agent.txt); after the fixes in the
-current tree, the final run reports clean. The remaining IDE captures are listed in
-[`docs/evidence/CAPTURE.md`](docs/evidence/CAPTURE.md).
+The `.kiro/` directory is at the repository root and is not gitignored. The remaining IDE captures
+are listed in [`docs/evidence/CAPTURE.md`](docs/evidence/CAPTURE.md).
 
 The artifacts above exist in this repository.
 `KIRO_USAGE.md` is the evidence ledger: it records what was actually used, session by session, and

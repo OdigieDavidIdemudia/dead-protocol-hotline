@@ -199,8 +199,8 @@ Only the rows below are claimed as Kiro sessions. Work outside them is disclosed
 | 2026-11-24 → 25 | none (OpenCode, not Kiro) | Persona themes, `/songs` removal, smart narration mix | Built the theme strips in the persona modules, the workspace theme control, the gain/low-pass duck under narration, crossfades, fade in/out and playback resume. The Suno files were later removed from the submission on free-tier licensing grounds; the app uses the synthesized score. Disclosed; not claimed as Kiro work. | `hotline/personas.py`, `hotline/static/mission.js`; audio removed |
 
 The pre-cleanup history was discarded on 2026-11-26 when the repository was recreated with a clean
-single commit. The rows name the files each session produced; `docs/audio-licensing.md` records the
-audio removal and the history reset.
+history; the first commit is the submission snapshot. The rows name the files each session produced;
+`docs/audio-licensing.md` records the audio removal and the history reset.
 
 ### The CLI tasks, summarised
 

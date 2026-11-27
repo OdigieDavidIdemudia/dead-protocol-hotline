@@ -2,8 +2,9 @@
 
 > **Deadline:** Friday, December 4, 2026, 2:00 PM PT
 > **Category:** Resurrection
-> **Status:** Live app and public repo in place. Persistence/API, CLI and the theme/audio pass are
-> implemented. Submission video and Kiro evidence capture are the remaining work (Nov 25).
+> **Status:** Live app, public repo and a 1:17 judge cut are in place. The free-tier Suno tracks were
+> removed; the app uses the synthesized score. The Kiro verifier transcript is captured. The
+> remaining work is the Kiro IDE screenshots, the YouTube upload and the Devpost submission.
 > **Live app:** https://dead-protocol-hotline.vercel.app
 
 This document follows the **actual** Kiroween 2026 rules, not the earlier three-day plan.
@@ -70,7 +71,7 @@ scope.
 | Text description | Draft in README |
 | Kiro write-up | Draft in `KIRO_USAGE.md`; verifier transcript captured, IDE hook/MCP/screenshots pending. Capture sheet: `docs/evidence/CAPTURE.md` |
 | Category selected | Resurrection |
-| No copyrighted music | Satisfied: in-app cues and the per-operator score are synthesized; no audio files ship. The Suno tracks were removed because the account is on the free, non-commercial tier. See `docs/audio-licensing.md` |
+| No copyrighted music | Satisfied: in-app cues and the per-operator score are synthesized; no music files ship. The short `hotline/static/audio/` MP3s are original TTS narration. The Suno tracks were removed because the account is on the free, non-commercial tier. See `docs/audio-licensing.md` |
 
 ---
 
@@ -238,17 +239,20 @@ dressed up.
 
 ## 12. Video plan
 
-Silent-safe, 2:50 target.
+Product-first judge cut: **1:17**, 1920×1080, voiceover and burned-in captions, no music. The
+shot-by-shot script is in [`docs/demo-script.md`](docs/demo-script.md).
 
-1. 0:00 Landing — "Gopher was the web before the web. Its clients are gone." Fixtures only.
-2. 0:15 Start demo → session list → root-menu session.
-3. 0:30 Run. Bat, ghost, transcript stamps in.
-4. 0:50 Raw line: `␍␊`, tabs, terminator.
-5. 1:05 Click a decoded row: bytes light up. Explain types `1`, `0`, `7`, `i`.
-6. 1:35 Read two notes. "This is the knowledge that died with the client."
-7. 2:00 Timeout fixture: tombstone, cobweb, flatline, then "Try another target".
-8. 2:25 CLI: `hotline fixtures`, one run from the terminal.
-9. 2:45 Close: "Every byte explained, zero live connections."
+1. 0:00 Landing: "Gopher was the web before the web."
+2. 0:05 Workspace: "The job: recover a catalogue the archive retired in 1998."
+3. 0:11 Dial `/old/catalogue.txt`: "A selector, then two bytes of CRLF."
+4. 0:17 Type 3 error: "The server refuses politely, and leaves a path."
+5. 0:23 Dial `/about`: "Follow the path. Two steps."
+6. 0:28 Transcript: "Type 0 is text. A period line ends the item."
+7. 0:41 Break it: delete one tab.
+8. 0:45 Parser complaint: "Expected four TAB-separated fields. Found three."
+9. 0:51 Dossier: bytes, field meanings, provenance.
+10. 1:05 Kiro: spec, steering, hooks, verifier; final report clean.
+11. 1:11 Close: "Every byte explained. Zero live connections."
 
 ---
 
@@ -260,7 +264,7 @@ Silent-safe, 2:50 target.
 | Free tier sleeps | Keep-alive ping; note the cold start in the submission instructions |
 | Kiro evidence thin | Drive Phases 1–3 from Kiro, record prompts and screenshots, write `KIRO_USAGE.md` honestly |
 | Scope creep | One protocol, one read-only flow. Effects follow the run, never replace it |
-| Video over 3 minutes | Script is timed to 2:50; record in one take with a second monitor list |
+| Video over 3 minutes | The judge cut is 1:17; the script is 11 beats and the product is working by 0:12 |
 | Credits run out | Request the 4,000 now, not Dec 1 |
 | Public repo missing at the end | Push on day one, keep pushing |
 

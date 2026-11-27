@@ -16,6 +16,17 @@ last client disappears.
 
 **Resurrection**
 
+## In 30 seconds
+
+- **What:** a Gopher client that replays a dead server and explains every byte of the exchange — the
+  request line, the type character, the TAB fields, the period terminator, and the provenance.
+- **Who:** people learning protocols, maintainers of legacy systems, and anyone who wants to see how
+  the early web actually worked.
+- **Why:** the clients are disappearing, but the wire format and the explanations should not. Every
+  run ends with a portable Markdown/JSON dossier, and the fixture format is documented so other
+  people can add targets.
+- **Try it:** <https://dead-protocol-hotline.vercel.app> — pick the Night Operator and dial twice.
+
 ## Inspiration
 
 Protocols do not die when their servers stop. They die when the last client stops rendering the
@@ -54,26 +65,26 @@ every fixture says whether it is authored or captured.
   `fixtures`, `types`, `run`, `sessions` and `show`.
 - **Design.** An 8-bit Halloween skin on a neobrutalist skeleton: pixel sprites, scanlines, chunky
   ink borders, hard shadows, dark and light modes.
-- **Sound.** A per-operator score synthesized at runtime with the Web Audio API. No audio files
-  ship, so the project has no third-party music and no licensing tail.
+- **Sound.** A per-operator score synthesized at runtime with the Web Audio API. No music files
+  ship, so the project has no third-party music and no licensing tail. The short
+  `hotline/static/audio/` MP3s are the project's own TTS narration.
 - **Verification.** pytest, Hypothesis properties, fixture honesty tests, an AST no-network scan,
   and a read-only Kiro `protocol-verifier` agent whose clean transcript is committed.
 
 ## How Kiro was used
 
-Kiro is the spec and verification surface:
+Kiro is the spec and verification surface.
 
-- `.kiro/steering/` holds the product, technical and structure rules.
-- `.kiro/specs/dead-protocol-hotline/` holds the EARS requirements, the wire/design document and the
-  phased task list.
-- `.kiro/hooks/` configures tests on Python save, fixture validation on fixture save, and a Stop
-  gate for tests, provenance and honesty.
-- `.kiro/agents/protocol-verifier.json` is a read-only verifier with pre-approved test commands.
+| Kiro feature | Where | What it did |
+| --- | --- | --- |
+| **Spec** | `.kiro/specs/dead-protocol-hotline/` | EARS requirements, the wire/design document and the phased task list. The API, persistence layer and mission model came from here |
+| **Steering** | `.kiro/steering/` | Product, technical and structure rules that constrain every change |
+| **Hooks** | `.kiro/hooks/` | Tests on Python save, fixture validation on fixture save, and a Stop gate for tests, provenance and honesty |
+| **Custom agent** | `.kiro/agents/protocol-verifier.json` | A read-only verifier with pre-approved test commands: wire rules, dot-stuffing, fixture provenance and the no-socket claim |
+| **Kiro CLI** | `KIRO_USAGE.md` §10 | Three recorded sessions: a repository audit that added `hotline run`, the persistence/API slice from the design document, and the verifier loop |
+| **Evidence** | `docs/evidence/02-verifier-agent.txt` | The exact transcript. The verifier found fixture-shape, terminator, port and annotation defects; I fixed them and re-ran until the report was clean |
 
-The Kiro CLI ran three recorded sessions: a repository audit that added `hotline run`, the
-persistence/API slice taken from the design document, and a verifier loop. The verifier found
-fixture-shape, terminator, port and annotation defects; I fixed them and re-ran until the report was
-clean. The transcript is in `docs/evidence/02-verifier-agent.txt`.
+The `.kiro/` directory is at the repository root and is not gitignored.
 
 The IDE hook, MCP and Correctness captures are still being collected; `KIRO_USAGE.md` states which
 surfaces were used and which were not.
@@ -99,7 +110,7 @@ surfaces were used and which were not.
 ## Accomplishments
 
 - A working deployed app that replays a real wire format and explains every field.
-- 116 tests, including Hypothesis properties for arbitrary input, dot-stuffing, terminators and
+- 120 tests, including Hypothesis properties for arbitrary input, dot-stuffing, terminators and
   annotation offsets.
 - A clean Kiro verifier report after fixing the defects it found.
 - No network code in the protocol or service layers; the no-network claim is enforced by a test.
@@ -127,7 +138,7 @@ surfaces were used and which were not.
 ## Built with
 
 Python, FastAPI, Jinja2, SQLite, SQLAlchemy, Pydantic, Typer, Rich, httpx, pytest, Hypothesis,
-HTML, CSS, JavaScript, Kiro, Vercel.
+HTML, CSS, JavaScript, **Kiro** (spec, steering, hooks, custom agent, Kiro CLI), Vercel.
 
 ## Try it out
 

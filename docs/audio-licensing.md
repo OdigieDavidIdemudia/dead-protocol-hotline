@@ -9,10 +9,18 @@ piece of music in the submission. The safe decision is therefore:
 - **No Suno MP3 ships.** `hotline/static/audio/music/` contains no audio files.
 - **No Suno track plays in the demo video.** The video is voiceover and captions only.
 - **The app's score is synthesized at runtime** from the per-operator Web Audio profiles in
-  `music.js`. No samples, no audio files, no third-party music.
+  `music.js`. No samples, no music files, no third-party music. The only MP3s in the repository are
+  the short spoken-word narration clips described below.
 - `hotline/songs.py` and `docs/songs-suno.md` remain as an **archive** of the generated work: titles,
   lyrics, prompts and Suno ids. They are not imported by the app and are not a distribution of the
   audio.
+
+## Narration clips
+
+`hotline/static/audio/*.mp3` (20 files, roughly 2–6 seconds each) are the intro's spoken narration.
+They were generated from this project's own script with a text-to-speech voice. They are not music,
+not Suno, and contain no third-party recordings. The demo video's voiceover is generated the same
+way.
 
 ## The Kiroween rule
 
@@ -75,16 +83,17 @@ Do not re-add the files on the free plan.
 ## History note — read this before submitting
 
 The tracks were committed earlier in the project and removed from the current tree on 2026-11-26.
-The **GitHub repository was deleted and recreated with a clean single-commit history** on
-2026-11-26, so no old commits or MP3 objects are retained. The current tree, the production alias and
-the rebuilt video contain no MP3s.
+The **GitHub repository was deleted and recreated with a clean history** on 2026-11-26; the first
+commit is the submission snapshot, so no old commits or MP3 objects are retained. The current tree,
+the production alias and the rebuilt video contain no Suno MP3s.
 
 Do not claim the project never contained the tracks. Say “the tracks were removed from the
 submission on free-tier licensing grounds, and the repository history was reset.”
 
 ## Claims to keep honest
 
-- The app has no third-party music and no audio files; the score is synthesized.
+- The app has no third-party music and no music files; the score is synthesized. The MP3s in
+  `hotline/static/audio/` are the project's own TTS narration clips, not songs.
 - The video has no third-party music; it is voiceover and captions.
 - `docs/songs-suno.md` and `hotline/songs.py` are an archive, not shipped audio.
 - The code is MIT; the archive lyrics/prompts are the author's own text. The MIT licence does not

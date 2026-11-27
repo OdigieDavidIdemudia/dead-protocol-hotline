@@ -1,9 +1,28 @@
-# Demo script — final cut (target 2:50)
+# Demo script — judge cut (77 seconds)
 
-One path, nothing off-script. The recording should show one complete mission, one "aha" in the
-transcript, one broken byte, and the dossier. Everything below exists in the app today.
+A product-first cut for the Kiroween judges: the app is working by **0:12**, the transcript is
+explained by **0:30**, and Kiro is on screen from **1:05**. 1920×1080, voiceover and burned-in
+captions, **no music**. Every action below exists in the live app.
 
 The sentence to land: **you dial a dead server, and the hotline explains every byte it said back.**
+
+---
+
+## The 30-second answer
+
+Use this in the submission description and the first reply to a judge.
+
+- **What:** a Gopher client that replays a dead server and explains every byte of the exchange — the
+  request line, the type character, the TAB fields, the period terminator, and the provenance.
+- **Who:** people learning protocols, maintainers of legacy systems, and anyone who wants to see how
+  the early web actually worked.
+- **Why:** the clients are disappearing, but the wire format and the explanations should not. Every
+  run ends with a portable Markdown/JSON dossier, and the fixture format is documented so other
+  people can add targets.
+- **Try it:** <https://dead-protocol-hotline.vercel.app> — pick the Night Operator and dial twice.
+
+**Built with:** Python, FastAPI, SQLite, Typer, pytest/Hypothesis, vanilla JS/CSS, and **Kiro**
+(spec, steering, hooks, a read-only custom verifier agent, and the Kiro CLI).
 
 ---
 
@@ -14,91 +33,75 @@ The sentence to land: **you dial a dead server, and the hotline explains every b
    land in the take.
 2. **Clean profile.** Incognito window or a fresh browser profile. Open `/intro?reset=1` once to
    clear the saved persona.
-3. **Size.** 1440×900 or 1920×1080 at 110–125% browser zoom. The transcript is 11px; do not record
-   it at 100% and shrink it in the edit.
-4. **Audio.** Narrator **off** if you are doing your own voiceover. The in-app score is synthesized;
-   the final video uses voiceover and burned-in captions only. Do not add a music bed unless it is
-   licensed and documented.
+3. **Size.** 1600×900 recorded and scaled to 1920×1080. The transcript is 11px; do not record it at
+   100% and shrink it in the edit.
+4. **Audio.** The app's narrator is **off**; the video uses a recorded voiceover and burned-in
+   captions only. No music bed.
 5. **Quiet machine.** Close notifications, other tabs, and anything that can pop over the browser.
-6. **Second monitor.** Keep this file open on the voiceover lines only.
+6. **Second monitor.** Keep the voiceover lines below open.
 
-If the app is cold, the first dial will show “Dialling…” for a few seconds. That is the free tier,
-not a bug. Warm it before recording.
+If the app is cold, the first dial shows “Dialling…” for a few seconds. That is the free tier, not
+a bug. Warm it before recording.
 
 ---
 
-## The 2:50 cut
+## The 77-second cut
 
-| Time | On screen | Say |
-| --- | --- | --- |
-| 0:00 | Landing page, hero and sample exchange | “Gopher was the web before the web. Its servers are still out there. Its clients are gone.” |
-| 0:08 | Scroll to the sample, then back to the hero | “This is Dead Protocol Hotline. It replays an authored exchange and explains every byte of it.” |
-| 0:16 | Click **Begin the story** | “Four operators. One dead line. I’m taking the Night Operator.” |
-| 0:24 | Click **The Night Operator**; the cold open starts | “The job: recover a catalogue the archive retired in 1998.” |
-| 0:32 | Let two lines type, then **Skip intro** | “Every operator has a theme. The line is still open.” |
-| 0:38 | Click **Enter the hotline** | “The mission is the first run. The only clue is whatever the server says.” |
-| 0:45 | Workspace. Point at the mission panel and the dark switchboard | “Six steps. The switchboard is a recorded board, not a live server.” |
-| 0:52 | Click **Dial the catalogue** | “A selector, then two bytes of CRLF. That is the whole request.” |
-| 1:00 | The type 3 reply lands. Point at the quote and the hint | “Type 3 is an error. The server refuses politely, and leaves a path: /about.” |
-| 1:10 | Click **Dial /about** | “The path came from the reply bytes, not from us.” |
-| 1:18 | Green lamp, “Recovered in 2 steps” | “Two steps. The lamp keeps the colour of what the fixture says.” |
-| 1:25 | Hover a type character, then the selector, then the final period in the transcript | “Type 0 is a text file. The selector is what the client sends back. A line holding only a period ends the item, not the connection.” |
-| 1:40 | Scroll to **Break it**. Delete one tab | “Now break it. Delete one tab.” |
-| 1:48 | Read the parser complaint | “Expected four TAB-separated fields. Found three. The parser says exactly what changed.” |
-| 1:58 | **Restore original**, then delete the final `.\r\n` line | “Drop the final period and the client cannot tell a short item from a cut-off one.” |
-| 2:10 | **Restore original** | “The parser is strict because the protocol is strict.” |
-| 2:16 | Scroll to the dossier buttons in the mission. Click **Markdown** | “The dossier is the record: the bytes, the meaning of each field, and the provenance.” |
-| 2:28 | Show the downloaded file name, then the footer | “Authored, not captured. No live Gopher server is contacted.” |
-| 2:36 | Back to the workspace, theme strip in the persona module | “The protocol was specified in Kiro. A read-only verifier checks the wire rules, fixture honesty and the no-socket claim. Its final report is clean.” |
-| 2:46 | Landing or footer line | “Every byte explained. Zero live connections.” |
+| Time | On screen | Voiceover | Caption |
+| --- | --- | --- | --- |
+| 0:00 | Landing: **The line is still open.** | Gopher was the web before the web. | Gopher was the web before the web. |
+| 0:05 | Workspace: the Night Operator mission | The job: recover a catalogue the archive retired in 1998. | The job: recover a catalogue the archive retired in 1998. |
+| 0:11 | Click **Dial the catalogue** | A selector, then two bytes of CRLF. That is the whole request. | A selector, then two bytes of CRLF. |
+| 0:17 | Type 3 reply lands; quote and path | Type 3 is an error. The server refuses politely, and leaves a path. | Type 3 is an error. It still leaves a path. |
+| 0:23 | Click **Dial /about**; **Recovered in 2 steps** | Follow the path. Two steps. | Follow the path. Two steps. |
+| 0:28 | Scroll to the raw transcript and decoded menu | The transcript is the product. Type 0 is text. A period line ends the item, not the connection. | Type 0 is text. A period line ends the item. |
+| 0:41 | **Break it**: intact response, one tab highlighted | Now break it. Delete one tab. | Now break it. Delete one tab. |
+| 0:45 | Parser complaint: expected 4 fields, found 3 | Expected four TAB-separated fields. Found three. | Expected 4 TAB-separated fields. Found 3. |
+| 0:51 | **Markdown** dossier export, rendered | The dossier is the record: the bytes, the meaning of each field, and the provenance. | The dossier: bytes, field meanings, provenance. |
+| 1:05 | Kiro slide: spec, steering, hooks, verifier | The protocol was specified in Kiro: steering, hooks, a read-only verifier. Its final report is clean. | Specified in Kiro. The verifier's final report is clean. |
+| 1:11 | Landing close | Every byte explained. Zero live connections. | Every byte explained. Zero live connections. |
 
-Target 2:50. If a beat runs long, trim the apology lines, not the transcript or the parser complaint.
+End at **1:17**. If a beat runs long, trim the explanation, not the dial, the parser complaint, or
+the Kiro slide.
 
 ---
 
 ## Voiceover only (teleprompter)
 
-Use this block if you want a clean read without the table.
-
-> Gopher was the web before the web. Its servers are still out there. Its clients are gone.
->
-> This is Dead Protocol Hotline. It replays an authored exchange and explains every byte of it.
->
-> Four operators. One dead line. I’m taking the Night Operator.
+> Gopher was the web before the web.
 >
 > The job: recover a catalogue the archive retired in 1998.
 >
-> Every operator has a theme. The line is still open.
->
-> The mission is the first run. The only clue is whatever the server says.
->
-> Six steps. The switchboard is a recorded board, not a live server.
->
 > A selector, then two bytes of CRLF. That is the whole request.
 >
-> Type 3 is an error. The server refuses politely, and leaves a path: /about.
+> Type 3 is an error. The server refuses politely, and leaves a path.
 >
-> The path came from the reply bytes, not from us.
+> Follow the path. Two steps.
 >
-> Two steps. The lamp keeps the colour of what the fixture says.
->
-> Type 0 is a text file. The selector is what the client sends back. A line holding only a period ends the item, not the connection.
+> The transcript is the product. Type 0 is text. A period line ends the item, not the connection.
 >
 > Now break it. Delete one tab.
 >
-> Expected four TAB-separated fields. Found three. The parser says exactly what changed.
->
-> Drop the final period and the client cannot tell a short item from a cut-off one.
->
-> The parser is strict because the protocol is strict.
+> Expected four TAB-separated fields. Found three.
 >
 > The dossier is the record: the bytes, the meaning of each field, and the provenance.
 >
-> Authored, not captured. No live Gopher server is contacted.
->
-> The protocol was specified in Kiro. A read-only verifier checks the wire rules, fixture honesty and the no-socket claim. Its final report is clean.
+> The protocol was specified in Kiro: steering, hooks, a read-only verifier. Its final report is
+> clean.
 >
 > Every byte explained. Zero live connections.
+
+---
+
+## How this cut was captured
+
+- Local app at `http://127.0.0.1:8005`, Chromium at 1600×900, scaled to 1920×1080.
+- The actions are real DOM actions: the dial, the hint click, the tab deletion and the Markdown
+  download all run against the app.
+- The Kiro slide reads the actual `.kiro/specs/`, `.kiro/steering/`, `.kiro/hooks/` and
+  `.kiro/agents/` files, and reports the clean result of `docs/evidence/02-verifier-agent.txt`.
+- Voiceover is rendered locally; captions are burned in. The app's own narrator is off.
+- No music. The Suno tracks are not in the video; see `docs/audio-licensing.md`.
 
 ---
 
@@ -140,13 +143,13 @@ is on the free, non-commercial tier, so the four tracks were removed from the su
 
 ---
 
-## 45-second social cut
+## 30-second social cut
 
-| Time | On screen | Say |
+| Time | On screen | Voiceover |
 | --- | --- | --- |
-| 0:00 | Hero | “Gopher was the web before the web. Its clients are gone.” |
-| 0:05 | Mission, catalogue error, hint | “Dial a retired catalogue. Read the server’s own hint.” |
-| 0:15 | Recovered, transcript | “Two steps. Every byte explained.” |
-| 0:25 | Break it, parser complaint | “Delete one tab. The parser tells you what died.” |
-| 0:35 | Dossier download | “The record, with provenance. Authored, not captured.” |
-| 0:42 | Footer | “Every byte explained. Zero live connections.” |
+| 0:00 | Landing | Gopher was the web before the web. |
+| 0:04 | Mission and type 3 error | Dial a retired catalogue. The server leaves a path. |
+| 0:12 | Recovered, transcript | Two steps. Every byte explained. |
+| 0:19 | Break it, parser complaint | Delete one tab. The parser says what died. |
+| 0:25 | Dossier and Kiro slide | The record, with provenance. Specified and verified in Kiro. |
+| 0:29 | Close | Every byte explained. Zero live connections. |
