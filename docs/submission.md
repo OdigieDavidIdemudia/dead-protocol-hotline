@@ -148,6 +148,41 @@ HTML, CSS, JavaScript, **Kiro** (spec, steering, hooks, custom agent, Kiro CLI),
 - **Kiro evidence:** <https://github.com/OdigieDavidIdemudia/dead-protocol-hotline/blob/main/KIRO_USAGE.md>
 - **Verifier transcript:** <https://github.com/OdigieDavidIdemudia/dead-protocol-hotline/blob/main/docs/evidence/02-verifier-agent.txt>
 
+## YouTube description (paste-ready)
+
+**Title:** Dead Protocol Hotline — every byte of a dead protocol, explained (Kiroween 2026)
+
+> Gopher was the web before the web. Its servers are still out there; its clients are gone. Dead
+> Protocol Hotline replays an authored Gopher exchange and explains the request line, every type
+> character, the TAB fields, the period terminator, and the fixture's provenance.
+>
+> Built for Kiroween 2026 (Resurrection). Kiro is the spec and verification surface: `.kiro` specs
+> and steering, hooks wired to the tests and fixture checks, and a read-only `protocol-verifier`
+> custom agent. The final verifier report is clean; 120 tests pass.
+>
+> Live: <https://dead-protocol-hotline.vercel.app>
+> Source: <https://github.com/OdigieDavidIdemudia/dead-protocol-hotline>
+> Kiro evidence: <https://github.com/OdigieDavidIdemudia/dead-protocol-hotline/blob/main/KIRO_USAGE.md>
+> Verifier transcript: <https://github.com/OdigieDavidIdemudia/dead-protocol-hotline/blob/main/docs/evidence/02-verifier-agent.txt>
+>
+> Chapters
+> 0:00 A dead protocol, still readable
+> 0:05 The mission: recover the retired catalogue
+> 0:11 The whole request: a selector and CRLF
+> 0:17 Type 3: the server refuses and leaves a path
+> 0:23 Follow the path: two steps
+> 0:28 The transcript: type 0 and the period line
+> 0:41 Break it: delete one tab
+> 0:45 The parser says exactly what broke
+> 0:51 The dossier: bytes, fields, provenance
+> 1:05 Kiro on the record: spec, steering, hooks, verifier
+> 1:11 Every byte explained
+>
+> No third-party music. The score is synthesized in the browser; the video is voiceover and
+> captions.
+
+**Tags:** Gopher, RFC 1436, protocol, retro web, Python, FastAPI, developer tools, Kiro, Kiroween
+
 ## Honesty notes
 
 - Every shipped fixture is **authored**, not a packet capture. The fixture files say so, and the
@@ -167,3 +202,17 @@ HTML, CSS, JavaScript, **Kiro** (spec, steering, hooks, custom agent, Kiro CLI),
 > the TAB fields, the period that ends the item. A guided mission recovers a retired catalogue, a
 > Break-it editor shows what one bad tab does, and a dossier records the exchange with provenance.
 > No live server, no sockets in the protocol layer, no guessing. The transcript is the product.
+
+## Before you publish
+
+- [ ] Upload `dead-protocol-hotline-demo.mp4` (1:17, 8.8 MB, no music) to YouTube as **Public** and
+      paste the URL into **Try it out** above.
+- [ ] Capture the four Kiro IDE screenshots in [`docs/evidence/CAPTURE.md`](evidence/CAPTURE.md);
+      update `KIRO_USAGE.md` §10 and §11 with what was actually captured.
+- [ ] Revoke the Vercel token used during setup, then create a new one only if another deploy is
+      needed. It was pasted into a chat and must be treated as exposed.
+- [ ] Delete any old Vercel deployments that predate the audio removal, or confirm they are not
+      publicly reachable. The production alias is clean.
+- [ ] Re-check the live app: `/health` is `ok`, the Night Operator mission recovers in two steps, and
+      `/static/audio/music/operator.mp3` returns 404.
+- [ ] Submit before **December 4, 2026, 2:00 PM PT**.
