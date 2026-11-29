@@ -162,7 +162,8 @@ HTML, CSS, JavaScript, **Kiro** (spec, steering, hooks, custom agent, Kiro CLI),
 
 > Gopher was the web before the web. Its servers are still out there; its clients are gone. Dead
 > Protocol Hotline replays an authored Gopher exchange and explains the request line, every type
-> character, the TAB fields, the period terminator, and the fixture's provenance.
+> character, the TAB fields, the period terminator, and the fixture's provenance. A small ghost
+> points at the next action; the dead server apologises when it refuses.
 >
 > Built for Kiroween 2026 (Resurrection). Kiro is the spec and verification surface: `.kiro` specs
 > and steering, hooks wired to the tests and fixture checks, and a read-only `protocol-verifier`
@@ -221,6 +222,7 @@ HTML, CSS, JavaScript, **Kiro** (spec, steering, hooks, custom agent, Kiro CLI),
       needed. It was pasted into a chat and must be treated as exposed.
 - [x] **Done 2026-11-27:** deleted the eight old Vercel deployments that still served the removed
       Suno MP3s. Every checked deployment URL now returns 404; the production alias is clean.
-- [ ] Re-check the live app: `/health` is `ok`, the Night Operator mission recovers in two steps, and
-      `/static/audio/music/operator.mp3` returns 404.
+- [x] **Done 2026-11-29:** live app re-checked. `/health` is `ok`, the ghost guide appears, the
+      Night Operator mission recovers in two steps, and `/static/audio/music/operator.mp3` returns
+      404.
 - [ ] Submit before **December 4, 2026, 2:00 PM PT**.
