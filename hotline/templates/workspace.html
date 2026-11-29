@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "partials/_sprites.html" import ghost %}
 
 {% block title %}Workspace — Dead Protocol Hotline{% endblock %}
 
@@ -36,6 +37,10 @@
         </li>
         <li id="m-3" hidden>Download the dossier for that exchange</li>
       </ol>
+      <div class="guide" id="mission-guide" hidden aria-hidden="true">
+        <span class="guide__ghost">{{ ghost() }}</span>
+        <p class="guide__bubble" id="mission-guide-text"></p>
+      </div>
       <p class="mission__quote" id="m-quote" hidden></p>
       <p class="mission__count" id="m-count" aria-live="polite"></p>
       <p class="mission__result" id="m-result" aria-live="polite"></p>
@@ -161,9 +166,9 @@
 <script id="persona-data" type="application/json">{{ personas|tojson }}</script>
 <script src="/static/persona.js?v=3" defer></script>
 <script src="/static/voice.js?v=4" defer></script>
-<script src="/static/workspace.js?v=7" defer></script>
+<script src="/static/workspace.js?v=8" defer></script>
 <script src="/static/captions.js?v=1" defer></script>
 <script src="/static/board.js?v=3" defer></script>
-<script src="/static/mission.js?v=8" defer></script>
+<script src="/static/mission.js?v=9" defer></script>
 <script src="/static/decode.js?v=1" defer></script>
 {% endblock %}

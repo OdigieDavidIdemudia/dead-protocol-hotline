@@ -22,6 +22,14 @@
   const dialCatalogue = document.getElementById("m-dial-catalogue");
   const dialHint = document.getElementById("m-dial-hint");
   const restart = document.getElementById("m-restart");
+  const guideEl = document.getElementById("mission-guide");
+  const guideText = document.getElementById("mission-guide-text");
+  const guideTargets = [
+    dialCatalogue,
+    dialHint,
+    document.getElementById("ws-export-md"),
+    restart,
+  ];
   const rows = {
     catalogue: document.getElementById("m-1"),
     hint: document.getElementById("m-2"),
@@ -76,6 +84,7 @@
 
   let state = load();
   let running = false;
+  let guideTimer = null;
   const save = () => {
     try {
       sessionStorage.setItem(KEY, JSON.stringify(state));
@@ -83,6 +92,64 @@
       /* storage blocked: the mission just will not survive a reload */
     }
   };
+
+  function hideGuide() {
+    if (guideTimer) {
+      clearTimeout(guideTimer);
+      guideTimer = null;
+    }
+    if (guideEl) guideEl.hidden = true;
+    guideTargets.forEach((el) => {
+      if (el) el.classList.remove("is-guided");
+    });
+  }
+
+  // The ghost is the judge's "mischief" layer: a quiet prompt, never a modal.
+  // It only points at the action the current mission state already allows.
+  function guideForState() {
+    if (running || state.finished) return null;
+    if (state.over) {
+      return { el: restart, text: "The line dropped. Start again." };
+    }
+    if (needsDossier && state.targetDone && !state.dossier) {
+      return {
+        el: document.getElementById("ws-export-md"),
+        text: "Write it down. Download the dossier.",
+      };
+    }
+    if (hasFollow && state.targetDone && !state.followDone && state.hint) {
+      return { el: dialHint, text: `It left a path. Dial ${state.hint}.` };
+    }
+    if (!state.targetDone) {
+      return {
+        el: dialCatalogue,
+        text: `The switchboard is cold. ${mission.target_cta || "Dial it"}.`,
+      };
+    }
+    return null;
+  }
+
+  function showGuide() {
+    guideTimer = null;
+    if (!guideEl || running) return;
+    const step = guideForState();
+    if (!step || !step.el || step.el.hidden || step.el.offsetParent === null) {
+      hideGuide();
+      return;
+    }
+    guideTargets.forEach((el) => {
+      if (el) el.classList.remove("is-guided");
+    });
+    guideText.textContent = step.text;
+    guideEl.hidden = false;
+    step.el.classList.add("is-guided");
+  }
+
+  function refreshGuide() {
+    hideGuide();
+    if (!guideEl || running || state.finished) return;
+    guideTimer = setTimeout(showGuide, 2500);
+  }
 
   function say(text) {
     // The caption is shown whether or not the narrator speaks.
@@ -151,6 +218,7 @@
       resultEl.className = "mission__result";
       resultEl.textContent = "";
     }
+    refreshGuide();
   }
 
   function check() {
@@ -174,6 +242,7 @@
   function dial(selector) {
     if (running) return;
     running = true;
+    hideGuide();
     dialCatalogue.disabled = true;
     dialHint.disabled = true;
     hostInput.value = "gopher";
@@ -252,6 +321,10 @@
     save();
     render();
   });
+
+  // A click or a keyboard focus means the operator is already moving: get out of the way.
+  panel.addEventListener("pointerdown", hideGuide);
+  panel.addEventListener("focusin", hideGuide);
 
   render();
 })();

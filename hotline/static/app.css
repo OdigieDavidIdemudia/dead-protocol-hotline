@@ -1009,6 +1009,64 @@ code, kbd, .wire, .mono {
 .mission__count { margin: 0 0 8px; font-weight: 700; color: var(--persona, var(--amber)); }
 .mission__result--win { color: var(--slime); font-weight: 700; }
 .mission__result--lose { color: var(--blood); font-weight: 700; }
+/* ---- ghost guide (workspace) ---- */
+.guide {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: -2px 0 12px 26px;
+  max-width: 620px;
+  pointer-events: none;
+}
+.guide[hidden] { display: none; }
+.guide__ghost { flex: 0 0 30px; width: 30px; }
+.guide__ghost .sprite { display: block; width: 30px; height: 30px; }
+.guide__bubble {
+  position: relative;
+  margin: 0;
+  padding: 7px 11px;
+  background: var(--surface-raised);
+  border: 2px solid var(--persona, var(--amber));
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.guide__bubble::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: 10px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 7px solid var(--persona, var(--amber));
+}
+.guide__bubble b { color: var(--persona, var(--amber)); }
+.mission .is-guided,
+.ws-export .is-guided {
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  animation: guide-pulse 2.2s ease-in-out infinite;
+}
+@keyframes guide-pulse {
+  0%, 100% { outline-color: transparent; }
+  50% { outline-color: var(--persona, var(--amber)); }
+}
+/* ---- one-frame wire glitch when a dead server answers ---- */
+.is-glitch { animation: wire-glitch 180ms steps(2, end) 1; }
+@keyframes wire-glitch {
+  0%, 100% { filter: none; transform: translateX(0); }
+  20% { filter: brightness(1.45) hue-rotate(-8deg); transform: translateX(-3px); }
+  40% { filter: brightness(0.6) hue-rotate(8deg); transform: translateX(3px); }
+  60% { filter: brightness(1.2); transform: translateX(-1px); }
+  80% { filter: brightness(0.8); transform: translateX(1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mission .is-guided,
+  .ws-export .is-guided { animation: none; outline-color: var(--persona, var(--amber)); }
+  .is-glitch { animation: none; }
+}
 /* ---- free-dial form (workspace) ---- */
 .ws-advanced { margin: 24px 0; border: 2px dashed var(--border); background: var(--surface); }
 .ws-advanced > summary {

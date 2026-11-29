@@ -48,6 +48,10 @@ Hover any piece of a line to see what those bytes are. Open **Break it** to dele
 closing period and watch the parser report exactly what the edit broke. Export the exchange as a
 deterministic Markdown or JSON dossier with its provenance.
 
+A small pixel ghost appears when the run pauses and points at the next allowed action — “The
+switchboard is cold. Dial the catalogue.” — then gets out of the way. The type 3 error is written as
+a polite dead server, not a stack trace: “The line is dead. It is also being polite.”
+
 No live Gopher server is contacted. Every exchange comes from a fixture in `fixtures/gopher/`, and
 every fixture says whether it is authored or captured.
 
@@ -65,6 +69,10 @@ every fixture says whether it is authored or captured.
   `fixtures`, `types`, `run`, `sessions` and `show`.
 - **Design.** An 8-bit Halloween skin on a neobrutalist skeleton: pixel sprites, scanlines, chunky
   ink borders, hard shadows, dark and light modes.
+- **Mischief, then the next tap.** A pixel ghost appears after a pause and points at the only
+  allowed next action; it hides on hover, focus or click. The type 3 error is a polite dead server,
+  and the transcript glitches for 180ms before the hint appears. Reduced motion disables the glitch
+  and the pulse.
 - **Sound.** A per-operator score synthesized at runtime with the Web Audio API. No music files
   ship, so the project has no third-party music and no licensing tail. The short
   `hotline/static/audio/` MP3s are the project's own TTS narration.
@@ -205,7 +213,7 @@ HTML, CSS, JavaScript, **Kiro** (spec, steering, hooks, custom agent, Kiro CLI),
 
 ## Before you publish
 
-- [ ] Upload `dead-protocol-hotline-demo.mp4` (1:17, 8.8 MB, no music) to YouTube as **Public** and
+- [ ] Upload `dead-protocol-hotline-demo.mp4` (1:18, 8.9 MB, no music) to YouTube as **Public** and
       paste the URL into **Try it out** above.
 - [ ] Capture the four Kiro IDE screenshots in [`docs/evidence/CAPTURE.md`](evidence/CAPTURE.md);
       update `KIRO_USAGE.md` §10 and §11 with what was actually captured.

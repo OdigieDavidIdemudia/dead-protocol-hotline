@@ -2,7 +2,7 @@
 
 > **Deadline:** Friday, December 4, 2026, 2:00 PM PT
 > **Category:** Resurrection
-> **Status:** Live app, public repo and a 1:17 judge cut are in place. The free-tier Suno tracks were
+> **Status:** Live app, public repo and a 1:18 judge cut are in place. The free-tier Suno tracks were
 > removed; the app uses the synthesized score. The Kiro verifier transcript is captured. The
 > remaining work is the Kiro IDE screenshots, the YouTube upload and the Devpost submission.
 > **Live app:** https://dead-protocol-hotline.vercel.app
@@ -173,9 +173,12 @@ Motion follows the run. One state machine drives visuals, sound, and `aria-live`
 | error | ghost → tombstone, cobweb creeps | flatline beep |
 
 Guardrails: skip button, ~15ms/char reveal, no flashing, reduced-motion support, raw bytes never
-covered, mute control in the header. The per-operator score is synthesized at runtime; the four Suno
-tracks were removed from the submission because the account is on the free, non-commercial tier.
-Provenance and the decision are in `docs/audio-licensing.md`.
+covered, mute control in the header. The workspace adds a state-driven ghost guide: after 2.5s idle
+it points at the next allowed action and hides on hover, focus or click. The type 3 error is written
+as a polite dead server, and the transcript glitches for 180ms; reduced motion disables the glitch
+and the pulse. The per-operator score is synthesized at runtime; the four Suno tracks were removed
+from the submission because the account is on the free, non-commercial tier. Provenance and the
+decision are in `docs/audio-licensing.md`.
 
 Files: `animations.css`, `stage.js`, `sound.js`, `transcript.js`, `sprites.svg`,
 `templates/partials/_stage.html`.
@@ -239,7 +242,7 @@ dressed up.
 
 ## 12. Video plan
 
-Product-first judge cut: **1:17**, 1920×1080, voiceover and burned-in captions, no music. The
+Product-first judge cut: **1:18**, 1920×1080, voiceover and burned-in captions, no music. The
 shot-by-shot script is in [`docs/demo-script.md`](docs/demo-script.md).
 
 1. 0:00 Landing: "Gopher was the web before the web."
@@ -264,7 +267,7 @@ shot-by-shot script is in [`docs/demo-script.md`](docs/demo-script.md).
 | Free tier sleeps | Keep-alive ping; note the cold start in the submission instructions |
 | Kiro evidence thin | Drive Phases 1–3 from Kiro, record prompts and screenshots, write `KIRO_USAGE.md` honestly |
 | Scope creep | One protocol, one read-only flow. Effects follow the run, never replace it |
-| Video over 3 minutes | The judge cut is 1:17; the script is 11 beats and the product is working by 0:12 |
+| Video over 3 minutes | The judge cut is 1:18; the script is 11 beats and the product is working by 0:12 |
 | Credits run out | Request the 4,000 now, not Dec 1 |
 | Public repo missing at the end | Push on day one, keep pushing |
 

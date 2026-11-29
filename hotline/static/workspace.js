@@ -151,6 +151,15 @@
     }
   }
 
+  function glitch(node) {
+    if (!node) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    node.classList.remove("is-glitch");
+    void node.offsetWidth;
+    node.classList.add("is-glitch");
+    window.setTimeout(() => node.classList.remove("is-glitch"), 240);
+  }
+
   function showError(title, message, targets, statusText) {
     errorTitle.textContent = title;
     errorText.textContent = message;
@@ -223,17 +232,36 @@
 
       if (data.fixture.outcome !== "ok") {
         const firstLine = String(data.response || "").split("\r\n")[0] || "";
+        const type = firstLine.charAt(0);
         const hint = /\/[\w.\-\/]*\w/.exec(firstLine.slice(1));
-        showError(
-          "The server refused",
-          data.fixture.error && data.fixture.error.message
-            ? data.fixture.error.message
-            : "The fixture records an error response. The transcript above is the evidence.",
-          [],
-          hint
-            ? "The server refused, but it left a path. Follow the hint above."
-            : undefined
-        );
+        const status = hint
+          ? "The server refused, but it left a path. Follow the hint above."
+          : undefined;
+        if (type === "3") {
+          glitch(transcriptEl);
+          showError(
+            "The line is dead. It is also being polite.",
+            "The server answered with a type 3. That is an error, not a crash. The quote above is the only clue.",
+            [],
+            status
+          );
+        } else if (data.fixture.outcome === "timeout") {
+          showError(
+            "The line went quiet.",
+            "No answer. The fixture records a timeout, so the client cannot tell a slow server from a dead one.",
+            [],
+            status
+          );
+        } else {
+          showError(
+            "The server refused",
+            data.fixture.error && data.fixture.error.message
+              ? data.fixture.error.message
+              : "The fixture records an error response. The transcript above is the evidence.",
+            [],
+            status
+          );
+        }
         return;
       }
 

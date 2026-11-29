@@ -1,4 +1,4 @@
-# Demo script — judge cut (77 seconds)
+# Demo script — judge cut (78 seconds)
 
 A product-first cut for the Kiroween judges: the app is working by **0:12**, the transcript is
 explained by **0:30**, and Kiro is on screen from **1:05**. 1920×1080, voiceover and burned-in
@@ -45,14 +45,14 @@ a bug. Warm it before recording.
 
 ---
 
-## The 77-second cut
+## The 78-second cut
 
 | Time | On screen | Voiceover | Caption |
 | --- | --- | --- | --- |
 | 0:00 | Landing: **The line is still open.** | Gopher was the web before the web. | Gopher was the web before the web. |
-| 0:05 | Workspace: the Night Operator mission | The job: recover a catalogue the archive retired in 1998. | The job: recover a catalogue the archive retired in 1998. |
+| 0:05 | Workspace: the Night Operator mission; the ghost guide appears | The job: recover a catalogue the archive retired in 1998. | The job: recover a catalogue the archive retired in 1998. |
 | 0:11 | Click **Dial the catalogue** | A selector, then two bytes of CRLF. That is the whole request. | A selector, then two bytes of CRLF. |
-| 0:17 | Type 3 reply lands; quote and path | Type 3 is an error. The server refuses politely, and leaves a path. | Type 3 is an error. It still leaves a path. |
+| 0:17 | Type 3 reply lands; ghost guide points at `/about`; error copy: “The line is dead. It is also being polite.” | Type 3 is an error. The server refuses politely, and leaves a path. | Type 3 is an error. It still leaves a path. |
 | 0:23 | Click **Dial /about**; **Recovered in 2 steps** | Follow the path. Two steps. | Follow the path. Two steps. |
 | 0:28 | Scroll to the raw transcript and decoded menu | The transcript is the product. Type 0 is text. A period line ends the item, not the connection. | Type 0 is text. A period line ends the item. |
 | 0:41 | **Break it**: intact response, one tab highlighted | Now break it. Delete one tab. | Now break it. Delete one tab. |
@@ -61,7 +61,7 @@ a bug. Warm it before recording.
 | 1:05 | Kiro slide: spec, steering, hooks, verifier | The protocol was specified in Kiro: steering, hooks, a read-only verifier. Its final report is clean. | Specified in Kiro. The verifier's final report is clean. |
 | 1:11 | Landing close | Every byte explained. Zero live connections. | Every byte explained. Zero live connections. |
 
-End at **1:17**. If a beat runs long, trim the explanation, not the dial, the parser complaint, or
+End at **1:18**. If a beat runs long, trim the explanation, not the dial, the parser complaint, or
 the Kiro slide.
 
 ---
@@ -98,6 +98,8 @@ the Kiro slide.
 - Local app at `http://127.0.0.1:8005`, Chromium at 1600×900, scaled to 1920×1080.
 - The actions are real DOM actions: the dial, the hint click, the tab deletion and the Markdown
   download all run against the app.
+- The ghost guide is real DOM state: it appears after 2.5s idle, points at the allowed next action,
+  and hides on the next click. The video captures it in the workspace and after the type 3 reply.
 - The Kiro slide reads the actual `.kiro/specs/`, `.kiro/steering/`, `.kiro/hooks/` and
   `.kiro/agents/` files, and reports the clean result of `docs/evidence/02-verifier-agent.txt`.
 - Voiceover is rendered locally; captions are burned in. The app's own narrator is off.

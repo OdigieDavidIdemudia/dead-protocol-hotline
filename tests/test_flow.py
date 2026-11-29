@@ -118,3 +118,28 @@ def test_switchboard_lamps_come_from_the_fixtures_the_server_lists():
     assert by_id["about"]["match"] == "exact"
     assert by_id["cold-host"]["outcome"] == "timeout"
     assert by_id["gone-selector"]["outcome"] == "error"
+
+
+def test_workspace_ships_the_ghost_guide_and_the_polite_error():
+    client = _client()
+    html = client.get("/workspace").text
+    assert 'id="mission-guide"' in html
+    assert "guide__bubble" in html
+    assert "sprite--ghost" in html
+
+    mission = client.get("/static/mission.js").text
+    assert "guideForState" in mission
+    assert "The switchboard is cold." in mission
+    assert "It left a path." in mission
+
+    workspace = client.get("/static/workspace.js").text
+    assert "The line is dead. It is also being polite." in workspace
+    assert "is-glitch" in workspace
+
+
+def test_workspace_ships_the_guide_and_glitch_css():
+    css = _client().get("/static/app.css").text
+    assert ".guide__bubble" in css
+    assert "@keyframes guide-pulse" in css
+    assert ".is-glitch" in css
+    assert "@keyframes wire-glitch" in css
