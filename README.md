@@ -5,8 +5,9 @@ The MVP revives **Gopher (RFC 1436)** as a read-only hotline, and every exchange
 annotated transcript that explains what each byte was doing.
 
 > Status: a working public demo. The app replays authored fixtures, parses them with a pure
-> RFC 1436 codec and returns an annotated transcript over `POST /api/replay`. Saved sessions, a demo user and an audit trail
-> are stored in SQLite (`.hotline/hotline.db`); see
+> RFC 1436 codec and returns an annotated transcript over `POST /api/replay`. Saved sessions, a demo
+> user and an audit trail are stored in SQLite (`.hotline/hotline.db`) in the local run; the public
+> Vercel demo is stateless because the serverless filesystem is ephemeral. See
 > [`.kiro/specs/dead-protocol-hotline/tasks.md`](.kiro/specs/dead-protocol-hotline/tasks.md) for the
 > plan and [`PROJECT.md`](PROJECT.md) for rules, timeline and demo script. Wire rules as implemented:
 > [`docs/protocol-notes.md`](docs/protocol-notes.md).

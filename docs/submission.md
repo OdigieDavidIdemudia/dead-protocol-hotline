@@ -64,7 +64,8 @@ every fixture says whether it is authored or captured.
   scans the protocol and service layers and fails if network code appears there.
 - **API and persistence.** FastAPI, Jinja screens, SQLite/SQLAlchemy, a seeded demo user, item
   CRUD/run, audit events and the annotated transcript. The same transcript builder feeds
-  `/api/replay` and saved sessions.
+  `/api/replay` and saved sessions. The public Vercel demo is stateless: the browser flow and
+  read-only APIs need no auth; SQLite persistence and the demo login are part of the local run.
 - **Two surfaces.** A browser workspace for the mission and transcript; a Typer/Rich CLI for
   `fixtures`, `types`, `run`, `sessions` and `show`.
 - **Design.** An 8-bit Halloween skin on a neobrutalist skeleton: pixel sprites, scanlines, chunky
