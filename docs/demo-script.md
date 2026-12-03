@@ -1,4 +1,4 @@
-# Demo script — judge cut (78 seconds)
+# Demo script — judge cut (79 seconds)
 
 A product-first cut for the Kiroween judges: the app is working by **0:12**, the transcript is
 explained by **0:30**, and Kiro is on screen from **1:05**. 1920×1080, voiceover and burned-in
@@ -45,23 +45,23 @@ a bug. Warm it before recording.
 
 ---
 
-## The 78-second cut
+## The 79-second cut
 
 | Time | On screen | Voiceover | Caption |
 | --- | --- | --- | --- |
 | 0:00 | Landing: **The line is still open.** | Gopher was the web before the web. | Gopher was the web before the web. |
 | 0:05 | Workspace: the Night Operator mission; the ghost guide appears | The job: recover a catalogue the archive retired in 1998. | The job: recover a catalogue the archive retired in 1998. |
-| 0:11 | Click **Dial the catalogue** | A selector, then two bytes of CRLF. That is the whole request. | A selector, then two bytes of CRLF. |
-| 0:17 | Type 3 reply lands; ghost guide points at `/about`; error copy: “The line is dead. It is also being polite.” | Type 3 is an error. The server refuses politely, and leaves a path. | Type 3 is an error. It still leaves a path. |
-| 0:23 | Click **Dial /about**; **Recovered in 2 steps** | Follow the path. Two steps. | Follow the path. Two steps. |
-| 0:28 | Scroll to the raw transcript and decoded menu | The transcript is the product. Type 0 is text. A period line ends the item, not the connection. | Type 0 is text. A period line ends the item. |
-| 0:41 | **Break it**: intact response, one tab highlighted | Now break it. Delete one tab. | Now break it. Delete one tab. |
-| 0:45 | Parser complaint: expected 4 fields, found 3 | Expected four TAB-separated fields. Found three. | Expected 4 TAB-separated fields. Found 3. |
-| 0:51 | **Markdown** dossier export, rendered | The dossier is the record: the bytes, the meaning of each field, and the provenance. | The dossier: bytes, field meanings, provenance. |
-| 1:05 | Kiro slide: spec, steering, hooks, verifier | The protocol was specified in Kiro: steering, hooks, a read-only verifier. Its final report is clean. | Specified in Kiro. The verifier's final report is clean. |
-| 1:11 | Landing close | Every byte explained. Zero live connections. | Every byte explained. Zero live connections. |
+| 0:12 | Click **Dial the catalogue** | A selector, then two bytes of CRLF. That is the whole request. | A selector, then two bytes of CRLF. |
+| 0:20 | Type 3 reply lands; ghost guide points at `/about`; error copy: “The line is dead. It is also being polite.” | Type 3 is an error. The server refuses politely, and leaves a path. | Type 3 is an error. It still leaves a path. |
+| 0:28 | Click **Dial /about**; **Recovered in 2 steps** | Follow the path. Two steps. | Follow the path. Two steps. |
+| 0:34 | Scroll to the raw transcript and decoded menu | The transcript is the product. Type 0 is text. A period line ends the item, not the connection. | Type 0 is text. A period line ends the item. |
+| 0:43 | **Break it**: intact response, one tab highlighted | Now break it. Delete one tab. | Now break it. Delete one tab. |
+| 0:48 | Parser complaint: expected 4 fields, found 3 | Expected four TAB-separated fields. Found three. | Expected 4 TAB-separated fields. Found 3. |
+| 0:56 | **Markdown** dossier export, rendered | The dossier is the record: the bytes, the meaning of each field, and the provenance. | The dossier: bytes, field meanings, provenance. |
+| 1:03 | Kiro slide: spec, steering, hooks, verifier | The protocol was specified in Kiro: steering, hooks, a read-only verifier. Its final report is clean. | Specified in Kiro. The verifier's final report is clean. |
+| 1:12 | Landing close | Every byte explained. Zero live connections. | Every byte explained. Zero live connections. |
 
-End at **1:18**. If a beat runs long, trim the explanation, not the dial, the parser complaint, or
+End at **1:19**. If a beat runs long, trim the explanation, not the dial, the parser complaint, or
 the Kiro slide.
 
 ---

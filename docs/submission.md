@@ -118,7 +118,7 @@ surfaces were used and which were not.
 ## Accomplishments
 
 - A working deployed app that replays a real wire format and explains every field.
-- 120 tests, including Hypothesis properties for arbitrary input, dot-stuffing, terminators and
+- 122 tests, including Hypothesis properties for arbitrary input, dot-stuffing, terminators and
   annotation offsets.
 - A clean Kiro verifier report after fixing the defects it found.
 - No network code in the protocol or service layers; the no-network claim is enforced by a test.
@@ -167,7 +167,7 @@ HTML, CSS, JavaScript, **Kiro** (spec, steering, hooks, custom agent, Kiro CLI),
 >
 > Built for Kiroween 2026 (Resurrection). Kiro is the spec and verification surface: `.kiro` specs
 > and steering, hooks wired to the tests and fixture checks, and a read-only `protocol-verifier`
-> custom agent. The final verifier report is clean; 120 tests pass.
+> custom agent. The final verifier report is clean; 122 tests pass.
 >
 > Live: <https://dead-protocol-hotline.vercel.app>
 > Source: <https://github.com/OdigieDavidIdemudia/dead-protocol-hotline>
@@ -177,15 +177,15 @@ HTML, CSS, JavaScript, **Kiro** (spec, steering, hooks, custom agent, Kiro CLI),
 > Chapters
 > 0:00 A dead protocol, still readable
 > 0:05 The mission: recover the retired catalogue
-> 0:11 The whole request: a selector and CRLF
-> 0:17 Type 3: the server refuses and leaves a path
-> 0:23 Follow the path: two steps
-> 0:28 The transcript: type 0 and the period line
-> 0:41 Break it: delete one tab
-> 0:45 The parser says exactly what broke
-> 0:51 The dossier: bytes, fields, provenance
-> 1:05 Kiro on the record: spec, steering, hooks, verifier
-> 1:11 Every byte explained
+> 0:12 The whole request: a selector and CRLF
+> 0:20 Type 3: the server refuses and leaves a path
+> 0:28 Follow the path: two steps
+> 0:34 The transcript: type 0 and the period line
+> 0:43 Break it: delete one tab
+> 0:48 The parser says exactly what broke
+> 0:56 The dossier: bytes, fields, provenance
+> 1:03 Kiro on the record: spec, steering, hooks, verifier
+> 1:12 Every byte explained
 >
 > No third-party music. The score is synthesized in the browser; the video is voiceover and
 > captions.
@@ -214,7 +214,7 @@ HTML, CSS, JavaScript, **Kiro** (spec, steering, hooks, custom agent, Kiro CLI),
 
 ## Before you publish
 
-- [ ] Upload `dead-protocol-hotline-demo.mp4` (1:18, 8.9 MB, no music) to YouTube as **Public** and
+- [ ] Upload `dead-protocol-hotline-demo.mp4` (1:19, 9.5 MB, no music) to YouTube as **Public** and
       paste the URL into **Try it out** above.
 - [ ] Capture the four Kiro IDE screenshots in [`docs/evidence/CAPTURE.md`](evidence/CAPTURE.md);
       update `KIRO_USAGE.md` §10 and §11 with what was actually captured.

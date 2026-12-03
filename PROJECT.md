@@ -2,7 +2,7 @@
 
 > **Deadline:** Friday, December 4, 2026, 2:00 PM PT
 > **Category:** Resurrection
-> **Status:** Live app, public repo and a 1:18 judge cut are in place. The free-tier Suno tracks were
+> **Status:** Live app, public repo and a 1:19 judge cut are in place. The free-tier Suno tracks were
 > removed; the app uses the synthesized score. The Kiro verifier transcript is captured. The
 > remaining work is the Kiro IDE screenshots, the YouTube upload and the Devpost submission.
 > **Live app:** https://dead-protocol-hotline.vercel.app
@@ -242,20 +242,20 @@ dressed up.
 
 ## 12. Video plan
 
-Product-first judge cut: **1:18**, 1920×1080, voiceover and burned-in captions, no music. The
+Product-first judge cut: **1:19**, 1920×1080, voiceover and burned-in captions, no music. The
 shot-by-shot script is in [`docs/demo-script.md`](docs/demo-script.md).
 
 1. 0:00 Landing: "Gopher was the web before the web."
 2. 0:05 Workspace: "The job: recover a catalogue the archive retired in 1998."
-3. 0:11 Dial `/old/catalogue.txt`: "A selector, then two bytes of CRLF."
-4. 0:17 Type 3 error: "The server refuses politely, and leaves a path."
-5. 0:23 Dial `/about`: "Follow the path. Two steps."
-6. 0:28 Transcript: "Type 0 is text. A period line ends the item."
-7. 0:41 Break it: delete one tab.
-8. 0:45 Parser complaint: "Expected four TAB-separated fields. Found three."
-9. 0:51 Dossier: bytes, field meanings, provenance.
-10. 1:05 Kiro: spec, steering, hooks, verifier; final report clean.
-11. 1:11 Close: "Every byte explained. Zero live connections."
+3. 0:12 Dial `/old/catalogue.txt`: "A selector, then two bytes of CRLF."
+4. 0:20 Type 3 error: "The server refuses politely, and leaves a path."
+5. 0:28 Dial `/about`: "Follow the path. Two steps."
+6. 0:34 Transcript: "Type 0 is text. A period line ends the item."
+7. 0:43 Break it: delete one tab.
+8. 0:48 Parser complaint: "Expected four TAB-separated fields. Found three."
+9. 0:56 Dossier: bytes, field meanings, provenance.
+10. 1:03 Kiro: spec, steering, hooks, verifier; final report clean.
+11. 1:12 Close: "Every byte explained. Zero live connections."
 
 ---
 
@@ -267,7 +267,7 @@ shot-by-shot script is in [`docs/demo-script.md`](docs/demo-script.md).
 | Free tier sleeps | Keep-alive ping; note the cold start in the submission instructions |
 | Kiro evidence thin | Drive Phases 1–3 from Kiro, record prompts and screenshots, write `KIRO_USAGE.md` honestly |
 | Scope creep | One protocol, one read-only flow. Effects follow the run, never replace it |
-| Video over 3 minutes | The judge cut is 1:18; the script is 11 beats and the product is working by 0:12 |
+| Video over 3 minutes | The judge cut is 1:19; the script is 11 beats and the product is working by 0:12 |
 | Credits run out | Request the 4,000 now, not Dec 1 |
 | Public repo missing at the end | Push on day one, keep pushing |
 
