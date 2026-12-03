@@ -216,6 +216,8 @@ HTML, CSS, JavaScript, **Kiro** (spec, steering, hooks, custom agent, Kiro CLI),
 
 - [ ] Upload `dead-protocol-hotline-demo.mp4` (1:19, 9.5 MB, no music) to YouTube as **Public** and
       paste the URL into **Try it out** above.
+- [ ] Use [`docs/assets/dead-protocol-hotline-thumbnail.png`](assets/dead-protocol-hotline-thumbnail.png)
+      (1280×720) as the YouTube thumbnail. A copy is in `C:\Users\DELL\Downloads\dead-protocol-hotline-thumbnail.png`.
 - [ ] Capture the four Kiro IDE screenshots in [`docs/evidence/CAPTURE.md`](evidence/CAPTURE.md);
       update `KIRO_USAGE.md` §10 and §11 with what was actually captured.
 - [ ] Revoke the Vercel token used during setup, then create a new one only if another deploy is
